@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة الكتابة الذكية</title>
+<style>
+:root{--bg:#f5f2ea;--card:#fff;--ink:#23323a;--mut:#62737c;--pri:#155e63;--pri2:#0e4a4f;--pril:#e3f1f0;--acc:#d99a1e;--accl:#fdf3d9;--ok:#2a8a55;--okl:#e2f5ea;--bad:#c0392b;--badl:#fbe7e4;--info:#2f6fa8;--infol:#e6f0fa;--line:#e0dccf;--r:14px;--sh:0 2px 10px rgba(30,40,50,.08)}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Geeza Pro","Traditional Arabic",Arial,sans-serif;line-height:1.9}
+button,select,textarea,input{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{line-height:1.5;margin:.2em 0 .4em}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside#side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--pri2);color:#eaf6f5;padding:16px 14px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{display:block;font-size:1.05rem;line-height:1.3}
+.brand small{opacity:.8;font-size:.75rem}
+.nav a{display:flex;align-items:center;gap:10px;color:#eaf6f5;text-decoration:none;padding:8px 10px;border-radius:10px;margin:2px 0;font-size:.93rem}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:#fff;color:var(--pri2);font-weight:700}
+.nav .n{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:.8rem;flex:none}
+.nav a.on .n{background:var(--pri);color:#fff}
+.nav a.fin .n{background:var(--ok);color:#fff}
+.nav .pc{margin-inline-start:auto;font-size:.75rem;opacity:.85}
+.nav h4{margin:14px 6px 4px;font-size:.78rem;opacity:.7;font-weight:600}
+.col{min-width:0}
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.95);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 18px}
+#burger{display:none;border:0;background:var(--pri);color:#fff;border-radius:10px;padding:4px 12px;font-size:1.2rem;cursor:pointer}
+.ttl{font-weight:700;color:var(--pri2)}
+.tp{margin-inline-start:auto;display:flex;align-items:center;gap:8px;min-width:150px}
+.bar{height:10px;background:#e4e0d3;border-radius:6px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));width:0;transition:width .4s}
+main#main{padding:20px 26px 70px;max-width:1000px;margin:0 auto;width:100%}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin:16px 0;border:1px solid var(--line)}
+.btn{border:1px solid var(--pri);background:#fff;color:var(--pri);padding:6px 16px;border-radius:10px;cursor:pointer;margin:3px;transition:.15s}
+.btn:hover{background:var(--pril)}
+.btn.pri{background:var(--pri);color:#fff}.btn.pri:hover{background:var(--pri2)}
+.btn.ghost{border-color:var(--line);color:var(--mut)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.big{padding:10px 24px;font-size:1.05rem}
+.btn.sm{padding:2px 10px;font-size:.85rem}
+.crumb{font-size:.85rem;color:var(--mut)}.crumb a{color:var(--pri);text-decoration:none}
+.mascot{display:flex;align-items:center;gap:12px;margin:10px 0}
+.mascot svg{width:74px;height:74px;flex:none}
+.bubble{background:#fff;border:2px solid var(--acc);border-radius:16px;padding:8px 14px;position:relative;font-size:.95rem;box-shadow:var(--sh)}
+.bubble:before{content:"";position:absolute;right:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--acc);border-right:0}
+.hero{display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#fff,var(--pril));border-radius:20px;padding:24px;border:1px solid var(--line);box-shadow:var(--sh);flex-wrap:wrap}
+.hero svg{width:130px;height:130px;flex:none}
+.hero h1{font-size:2rem;color:var(--pri2);margin:0}
+.hero .sub{font-size:1.15rem;margin:.1em 0}
+.hero .quote{color:var(--acc);font-weight:700;font-size:1.05rem;margin:.5em 0}
+.hero .meta{color:var(--mut);font-size:.85rem;margin:0}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.node{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh);position:relative;transition:.15s}
+.node:hover{transform:translateY(-3px);border-color:var(--pri)}
+.node .num{position:absolute;top:-10px;right:14px;background:var(--pri);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.node.fin .num{background:var(--ok)}
+.node h3{margin:6px 0 2px;color:var(--pri2)}.node p{margin:0 0 8px;color:var(--mut);font-size:.88rem;line-height:1.6}
+.node .st{font-size:.78rem;margin-top:5px;color:var(--mut)}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.learn{background:var(--infol);border:1px solid #c9ddf0;border-radius:var(--r);padding:14px 18px;margin:14px 0}
+.learn .tag,.act .tag,.fb .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:8px;padding:0 9px;margin-inline-end:6px}
+.learn .tag{background:var(--info);color:#fff}
+.ex{background:#fff;border:1px dashed var(--info);border-radius:12px;padding:10px 14px;margin:10px 0}
+.tb{border-collapse:collapse;margin:8px 0;width:100%}.tb th,.tb td{border:1px solid var(--line);padding:4px 10px;text-align:right;font-size:.93rem}.tb th{background:#f4f1e8;white-space:nowrap}
+.warn{background:var(--accl);border-right:4px solid var(--acc);padding:6px 12px;border-radius:8px}
+.act{background:var(--card);border:1px solid var(--line);border-right:5px solid var(--acc);border-radius:var(--r);padding:14px 18px;margin:16px 0;box-shadow:var(--sh)}
+.act.done{border-right-color:var(--ok)}
+.act .tag{background:var(--acc);color:#fff}
+.act.done .tag{background:var(--ok)}
+.act-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.act-h h3{margin:0;font-size:1.05rem}.act-h .ty{font-size:.75rem;color:var(--mut);background:#f1eee5;border-radius:8px;padding:0 8px}
+.act-q{margin:8px 0}
+.ctx{background:#faf8f1;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.08rem}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;width:100%;line-height:1.8}
+.opt:hover{border-color:var(--pri)}
+.opt .mk{width:20px;height:20px;border:2px solid var(--mut);border-radius:50%;flex:none;margin-top:5px}
+.opt.multi .mk{border-radius:5px}
+.opt.sel{border-color:var(--pri);background:var(--pril)}.opt.sel .mk{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 3px #fff}
+.opt.ok{border-color:var(--ok);background:var(--okl)}.opt.bad{border-color:var(--bad);background:var(--badl)}.opt.miss{border-style:dashed;border-color:var(--ok)}
+.ord{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px;counter-reset:o}
+.oi{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:grab;counter-increment:o}
+.oi:before{content:counter(o);background:var(--pri);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem;flex:none}
+.oi .tx{flex:1;line-height:1.8}.oi .grip{color:var(--mut);letter-spacing:-3px}
+.oi.drag{opacity:.4}.oi.over{border-color:var(--acc);background:var(--accl)}.oi.ok{border-color:var(--ok);background:var(--okl)}.oi.bad{border-color:var(--bad);background:var(--badl)}
+.mb{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;margin:0 1px;padding:0 6px}
+.pool{min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cat{border:2px solid var(--pri);border-radius:12px;background:#fbfdfd;min-height:70px;cursor:pointer}
+.cat-t{background:var(--pri);color:#fff;padding:2px 10px;font-weight:700;border-radius:8px 8px 0 0}
+.cat-b{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:40px}
+.cat.over{background:var(--accl)}
+.chip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:3px 10px;cursor:pointer;display:inline-block;line-height:1.8;font-size:.95rem}
+.chip.sel{border-color:var(--acc);background:var(--accl)}.chip.ok{border-color:var(--ok);background:var(--okl)}.chip.bad{border-color:var(--bad);background:var(--badl)}
+.hint-s{font-size:.82rem;color:var(--mut)}
+.fill{white-space:pre-line;line-height:2.6;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.12rem;background:#faf8f1;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+select.blank,select.msel{border:2px solid var(--pri);border-radius:8px;background:#fff;padding:0 6px;margin:0 3px;min-width:110px;font-size:.95rem}
+select.ok{border-color:var(--ok);background:var(--okl)}select.bad{border-color:var(--bad);background:var(--badl)}
+.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px}.mrow .ml{flex:1;min-width:200px}.mrow select{max-width:100%;min-width:200px}
+.tfr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border:2px solid var(--line);border-radius:10px}.tfr .t{flex:1;min-width:200px}.tfr.ok{border-color:var(--ok);background:var(--okl)}.tfr.bad{border-color:var(--bad);background:var(--badl)}
+.tfb{border:2px solid var(--line);background:#fff;border-radius:8px;padding:0 14px;cursor:pointer}.tfb.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+textarea.wr{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;line-height:2;resize:vertical;background:#fffefb;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.1rem}
+textarea.wr:focus{outline:none;border-color:var(--pri)}
+.cnt{font-size:.82rem;color:var(--mut);text-align:left}
+ul.hints{background:var(--accl);border-radius:10px;padding:6px 26px 6px 12px;margin:6px 0;font-size:.92rem}
+.act-bar{margin-top:6px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none;line-height:1.9}
+.fb.show{display:block}.fb.ok{background:var(--okl);border:1px solid var(--ok)}.fb.bad{background:var(--badl);border:1px solid var(--bad)}.fb.info{background:var(--infol);border:1px solid var(--info)}
+.fb .tag{background:var(--ok);color:#fff}.fb.bad .tag{background:var(--bad)}.fb.info .tag{background:var(--info)}
+.fb .why{margin-top:4px;color:#37464e}
+ul.sig{list-style:none;padding:0;margin:6px 0}ul.sig li{padding:2px 0}ul.sig .y{color:var(--ok);font-weight:700}ul.sig .n{color:var(--bad);font-weight:700}ul.sig .q{color:var(--info);font-weight:700}
+.chk label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}.chk input{width:20px;height:20px;margin-top:6px;flex:none;accent-color:var(--pri)}
+.anat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.15rem;line-height:2.2}
+.seg{cursor:pointer;border-radius:8px;padding:1px 4px;transition:.15s}.seg:hover{filter:brightness(.95)}
+.seg.r0{background:#dff1ee}.seg.r1{background:#fdf0cc}.seg.r2{background:#e8e3f7}.seg.r3{background:#fbe1dc}.seg.on{outline:2px solid var(--pri)}
+.anat-tip{background:var(--pril);border-radius:10px;padding:6px 12px;margin-top:8px;font-family:inherit;font-size:.95rem;line-height:1.8}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:12px 0}
+.tabs a{padding:6px 16px;text-decoration:none;color:var(--mut);border-radius:10px 10px 0 0;font-weight:600}
+.tabs a.on{background:var(--pri);color:#fff}
+.badge{display:inline-block;background:var(--accl);border:1px solid var(--acc);border-radius:20px;padding:0 12px;font-size:.88rem;margin:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk{display:inline-block;background:var(--pril);border:1px solid #b9d9d6;border-radius:10px;padding:2px 12px;cursor:pointer;margin:3px}.bk:hover,.bk.on{background:var(--pri);color:#fff}
+.bk-ex{background:#fff;border:1px solid var(--pri);border-radius:12px;padding:8px 14px;margin:8px 0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.1rem}
+.work2{display:grid;grid-template-columns:1fr;gap:14px}
+.part{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;border-top:4px solid var(--pri)}
+.part.p2{border-top-color:var(--acc)}.part.p3{border-top-color:var(--ok)}
+.part h3{margin:0;display:flex;align-items:center;gap:8px}
+.part .guide{font-size:.88rem;background:var(--accl);padding:3px 10px;border-radius:8px;margin:4px 0}
+.par{display:flex;gap:6px;align-items:flex-start;margin:6px 0}.par textarea{flex:1}.par .ctl{display:flex;flex-direction:column;gap:2px}
+.rv{margin-top:6px}
+.live{background:#fffefb;border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.12rem;line-height:2.1;white-space:pre-wrap;min-height:80px}
+.prog3{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{border:2px solid var(--line);border-radius:20px;padding:0 12px;font-size:.88rem;background:#fff}.pill.ok{border-color:var(--ok);background:var(--okl);color:#1c6b40}
+.ev{display:grid;gap:10px}
+.evr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.evr .lv{display:flex;gap:6px;flex-wrap:wrap}.evr .lv label{border:2px solid var(--line);border-radius:10px;padding:0 12px;cursor:pointer;font-size:.9rem}.evr .lv input{display:none}.evr .lv label.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.auto{font-size:.85rem;color:var(--info);margin:2px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri2);color:#fff;padding:8px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(20,30,35,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
+#modal[hidden]{display:none}
+#modal .box{background:#fff;border-radius:16px;padding:18px 22px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+#modal .pv{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.2rem;line-height:2.2}
+#modal .pv p{text-indent:1.5em;margin:.3em 0}
+#print{display:none}
+@media(max-width:900px){
+ .app{display:block}
+ aside#side{position:fixed;top:0;bottom:0;right:0;width:84%;max-width:330px;z-index:60;transform:translateX(105%);transition:.25s;height:auto}
+ body.nav aside#side{transform:none}
+ #burger{display:block}main#main{padding:14px 12px 60px}
+ .hero h1{font-size:1.5rem}.hero svg{width:90px;height:90px}
+ .tp{min-width:90px}
+}
+@media print{
+ body>*:not(#print){display:none!important}
+ #print{display:block!important;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:15pt;line-height:2;color:#000}
+ #print h1{font-size:18pt;text-align:center;margin:0 0 6pt}#print .sm{font-size:11pt;color:#333}#print p{text-indent:1.2em;margin:4pt 0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside id="side"></aside>
+ <div class="col">
+  <header class="top"><button id="burger" aria-label="القائمة">☰</button><div class="ttl">ورشة الكتابة الذكية</div><div class="tp"><div class="bar"><i id="topbar"></i></div><span id="toppct">0%</span></div></header>
+  <main id="main"></main>
+ </div>
+</div>
+<div id="toast"></div><div id="modal" hidden></div><div id="print"></div>
+<script>
+/* =====================  المحتوى التعليمي: المراحل  ===================== */
+const PRAISE=['أحسنت! واصل بالوتيرة نفسها.','رائع، إجابتك سليمة.','ممتاز! خطوة جديدة في طريق الكتابة.','برافو! تفكيرك منظّم.'];
+const RETRY=['لا بأس، الخطأ جزء من التعلّم. اقرأ التفسير وأعد المحاولة.','قريب جدًا! راجع الأجزاء المعلَّمة بالأحمر.','خذ نفسًا وأعد القراءة بهدوء، أنت قادر.'];
+const TYPE_LABEL={mcq:'اختيار من متعدد',tf:'صحيح أم خطأ',multi:'اختيار عدة إجابات',order:'ترتيب بالسحب والإفلات',fill:'ملء الفراغات',match:'مطابقة',classify:'تصنيف بالسحب والإفلات',write:'كتابة حرّة',check:'قائمة مراجعة'};
+
+const MEDIA_INS='اكتب نصًا تفسيريًا حجاجيًا تبيّن فيه أهمية الإعلام في المجتمع وتوضح مخاطره، موظفًا الحجج والأمثلة المناسبة.';
+
+const STAGES=[
+/* ---------------------------------- 1 ---------------------------------- */
+{id:'understand',n:1,t:'أفهم',ic:'🔎',d:'تحليل السند والتعليمة وتحديد المطلوب',
+ tip:'قبل أن تكتب كلمة واحدة، اقرأ السند والتعليمة مرتين: الأولى لتفهم، والثانية لتحدّد المطلوب.',
+ learn:`<p><b>السند</b> هو المعطى الذي ينطلق منه الموضوع: نص قصير أو وضعية تعرض قضية أو حادثة أو ظاهرة.</p>
+<p><b>التعليمة</b> هي ما يُطلب منك إنجازه. وتتضمن عادةً: <b>فعل أمر</b> + <b>النمط المطلوب</b> + <b>المحاور</b> + <b>الضوابط</b> (حجج، أمثلة، حوار، وصف…).</p>
+<ol><li>اقرأ السند وحدّد موضوعه في عبارة واحدة.</li><li>ضع خطًّا تحت أفعال الأمر (اكتب، بيّن، وضّح، صف…).</li><li>حدّد النمط الأساسي والأنماط المساعدة.</li><li>عدّد المحاور الرئيسية التي يجب معالجتها.</li><li>انتبه إلى الضوابط، فهي جزء من المطلوب.</li></ol>
+<div class="ex"><b>مثال محلَّل:</b><br><b>السند:</b> أصبحت وسائل الإعلام الحديثة تؤثر في حياة الأفراد والمجتمعات.<br><b>التعليمة:</b> ${MEDIA_INS}
+<table class="tb"><tr><th>الموضوع</th><td>الإعلام والمجتمع</td></tr><tr><th>النمط الأساسي</th><td>التفسير (مع الحجاج)</td></tr><tr><th>المحاور</th><td>(1) أهمية الإعلام (2) مخاطره</td></tr><tr><th>الضوابط</th><td>توظيف الحجج والأمثلة</td></tr></table></div>`,
+ acts:[
+ {id:'u1a1',type:'classify',t:'سند أم تعليمة؟',q:'صنّف كل جملة: هل هي من <b>السند</b> أم من <b>التعليمة</b>؟',c:['السند','التعليمة'],it:[
+  {t:'أصبحت وسائل الإعلام الحديثة تؤثر في حياة الأفراد والمجتمعات.',c:0},
+  {t:'اكتب نصًا تفسيريًا حجاجيًا تبيّن فيه أهمية الإعلام في المجتمع.',c:1},
+  {t:'يعاني حيّك من انتشار النفايات في الشوارع والساحات العمومية.',c:0},
+  {t:'اكتب نصًا تفسيريًا تصف فيه مظاهر هذا التلوث وتقترح حلولًا مناسبة.',c:1},
+  {t:'ساعد أحد الجيران عائلة فقدت بيتها في حريق، وتسابق أهل الحي لمدّ يد العون.',c:0},
+  {t:'اروِ هذه الحادثة في نص سردي، موظفًا الحوار والوصف.',c:1}],
+  why:'السند يقدّم المعطيات (حادثة، ظاهرة، قضية) بجمل خبرية، أما التعليمة فتبدأ غالبًا بفعل أمر (اكتب، صف، اروِ، بيّن…) وتحدّد المطلوب.'},
+ {id:'u1a2',type:'mcq',t:'ما موضوع الوضعية؟',ctx:'<b>السند:</b> يفضّل كثير من الشباب مغادرة الوطن بحثًا عن ظروف عمل أفضل، فتخسر البلاد كفاءات كان يمكن أن تسهم في نهضتها.<br><b>التعليمة:</b> اكتب نصًا تفسيريًا توجيهيًا تبيّن فيه أسباب هجرة الأدمغة وتنصح فيه الشباب.',q:'اختر الموضوع الصحيح:',
+  o:[['التلوث البيئي','لا يرد في السند ما يتعلق بالبيئة.'],['هجرة الكفاءات (الأدمغة)',''],['الصناعات التقليدية','لا علاقة لها بما ورد في السند.'],['ثقافة الصورة','السند يتحدث عن مغادرة الشباب للوطن لا عن الصورة.']],a:1,
+  why:'عبارات «مغادرة الوطن» و«كفاءات» و«هجرة الأدمغة» تدل على موضوع هجرة الكفاءات.'},
+ {id:'u1a3',type:'multi',t:'ما المطلوب في التعليمة؟',ctx:'<b>التعليمة:</b> '+MEDIA_INS,q:'اختر كل ما تطلبه التعليمة فعلًا:',
+  o:[['تبيان أهمية الإعلام في المجتمع',true,''],['توضيح مخاطر الإعلام',true,''],['توظيف الحجج والأمثلة',true,''],['كتابة النص بالنمط التفسيري الحجاجي',true,''],['سرد قصة عن صحفي',false,'لم تطلب التعليمة السرد.'],['وصف مبنى إذاعة',false,'الوصف ليس مطلوبًا هنا.'],['تلخيص نص من الكتاب المدرسي',false,'لا يوجد نص لتلخيصه.']],
+  why:'المطلوب أربعة أشياء: محوران (الأهمية والمخاطر) + ضابط (الحجج والأمثلة) + نمط (تفسيري حجاجي).'},
+ {id:'u1a4',type:'match',t:'ماذا يعني فعل التعليمة؟',q:'طابق كل فعل (أو أفعال) مع المطلوب منه:',
+  p:[['بيّن / وضّح','تقديم الفكرة وتفسيرها حتى تُفهم'],['علّل','ذكر الأسباب'],['صف','رسم صورة للشيء بالكلمات'],['اروِ','عرض أحداث متسلسلة في الزمن'],['انصح / وجّه','تقديم إرشادات للقارئ'],['أقنع / برّر','إثبات رأي بالحجج والأمثلة']],
+  why:'معرفة معنى فعل الأمر تحدّد النمط الذي ستكتب به وطريقة المعالجة.'},
+ {id:'u1a5',type:'mcq',t:'النمط الأساسي والأنماط المساعدة',ctx:'<b>التعليمة:</b> اكتب نصًا وصفيًا يتخلله التفسير والسرد.',q:'ما النمط الأساسي وما الأنماط المساعدة؟',
+  o:[['الأساسي: السرد — المساعدان: الوصف والتفسير','النمط الأساسي هو الذي نُسب إليه النص: «نصًا وصفيًا».'],['الأساسي: الوصف — المساعدان: التفسير والسرد',''],['الأساسي: التفسير — المساعدان: الوصف والسرد','«وصفيًا» هو الوصف، أما التفسير فيتخلله فقط.'],['الأساسي: الحوار — المساعد: الوصف','لا ذكر للحوار في التعليمة.']],a:1,
+  why:'النمط الأساسي هو الذي وُصف به النص («وصفيًا»)، والأنماط المساعدة هي التي «يتخللها» (التفسير والسرد).'},
+ {id:'u1a6',type:'tf',t:'صحيح أم خطأ؟',q:'احكم على كل عبارة:',
+  s:[{t:'السند هو ما يُطلب من المتعلم إنجازه.',a:false,w:'ما يُطلب إنجازه هو التعليمة؛ السند يعرض المعطيات.'},
+     {t:'تبدأ التعليمة غالبًا بفعل أمر يحدد العمل المطلوب.',a:true,w:'مثل: اكتب، صف، اروِ، وضّح.'},
+     {t:'يمكنني تجاهل عبارة «موظفًا الحجج والأمثلة» لأنها مجرد تفصيل.',a:false,w:'عبارات الضوابط جزء من المطلوب ويُقوَّم المتعلم عليها.'},
+     {t:'قراءة السند والتعليمة مرتين تساعد على فهم الموضوع.',a:true,w:'القراءة الثانية تكشف تفاصيل قد تفوتك في الأولى.'}],
+  why:'الفهم الجيد للسند والتعليمة هو نصف النجاح في الوضعية الإدماجية.'},
+ {id:'u1a7',type:'mcq',t:'كم محورًا؟',ctx:'<b>التعليمة:</b> '+MEDIA_INS,q:'كم محورًا رئيسيًا تطلب التعليمة معالجته؟',
+  o:[['محور واحد','التعليمة ذكرت فعلين: «تبيّن» و«توضح».'],['محوران: أهمية الإعلام + مخاطره',''],['أربعة محاور','الحجج والأمثلة ضوابط تدعم المحورين وليست محاور مستقلة.'],['لا شيء محدد','التعليمة محدِّدة بوضوح.']],a:1,
+  why:'فعلان («تبيّن» + «توضح») يعنيان محورين، والحجج والأمثلة تدعم كلًّا منهما.'}
+ ]},
+/* ---------------------------------- 2 ---------------------------------- */
+{id:'plan',n:2,t:'أخطط',ic:'🗺️',d:'استخراج الأفكار وترتيبها وتحديد النمط',
+ tip:'التخطيط يوفّر عليك الوقت: خمس دقائق من التفكير تمنحك نصًا منظّمًا.',
+ learn:`<p>لا تكتب مباشرة! اجعل لنصك <b>خطة</b> مختصرة بكلمات مفتاحية:</p>
+<ol><li><b>حدّد النمط</b> من فعل التعليمة.</li><li><b>اجمع الأفكار</b> بكلمات قليلة (عصف ذهني).</li><li><b>رتّبها</b> منطقيًا: من العام إلى الخاص، أو من السبب إلى النتيجة، أو بحسب الزمن.</li><li><b>وزّعها</b> على المقدمة والعرض والخاتمة.</li><li><b>اختر</b> لكل فكرة مثالًا أو حجة.</li></ol>
+<table class="tb"><tr><th>إذا طُلب منك…</th><th>فالنمط هو…</th></tr><tr><td>اروِ / أدرج حوارًا</td><td>السرد (مع الحوار)</td></tr><tr><td>بيّن / فسّر / علّل</td><td>التفسير</td></tr><tr><td>أقنع / برّر</td><td>الحجاج</td></tr><tr><td>انصح / وجّه</td><td>التوجيه</td></tr><tr><td>صف</td><td>الوصف</td></tr><tr><td>أجرِ حوارًا مع مختص</td><td>الحوار الصحفي</td></tr></table>`,
+ acts:[
+ {id:'u2a1',type:'match',t:'من التعليمة إلى النمط',q:'طابق عبارات التعليمة مع النمط المناسب:',
+  p:[['اروِ، تخيّل حادثة، أدرج حوارًا','السرد'],['فسّر، بيّن، علّل','التفسير'],['أقنع، برّر، ادعم موقفك بحجج','الحجاج'],['انصح، وجّه، ادعُ إلى','التوجيه'],['صف، صوّر، ارسم بالكلمات','الوصف'],['أجرِ حوارًا مع مختص تطرح عليه أسئلة','الحوار الصحفي']],
+  why:'فعل الأمر في التعليمة هو أول مفتاح لمعرفة النمط.'},
+ {id:'u2a2',type:'order',t:'خطوات التخطيط',q:'رتّب خطوات التخطيط للنص ترتيبًا صحيحًا:',
+  i:['أقرأ السند والتعليمة وأحدّد المطلوب','أحدّد النمط الأساسي والأنماط المساعدة','أدوّن الأفكار الأساسية بكلمات مفتاحية','أرتّب الأفكار ترتيبًا منطقيًا','أوزّع الأفكار على المقدمة والعرض والخاتمة','أبدأ الكتابة'],
+  why:'لا يمكن ترتيب الأفكار قبل جمعها، ولا الكتابة قبل التخطيط.'},
+ {id:'u2a3',type:'order',t:'ترتيب أفكار الموضوع',q:'موضوع: «التلوث البيئي». رتّب الأفكار ترتيبًا منطقيًا (من التعريف إلى الحلول):',
+  i:['تعريف التلوث وبيان أنواعه','أسباب التلوث','آثار التلوث على الإنسان والكائنات','الحلول المقترحة لمكافحته','دعوة إلى المحافظة على البيئة'],
+  why:'نبدأ بالتعريف، ثم نشرح الأسباب، فالآثار (النتائج)، فالحلول، وننتهي بدعوة ختامية.'},
+ {id:'u2a4',type:'classify',t:'أين تذهب هذه الأفكار؟',q:'وزّع الأفكار على أجزاء النص:',c:['المقدمة','العرض','الخاتمة'],it:[
+  {t:'تمهيد عن أهمية الماء للحياة',c:0},{t:'ذكر ثلاثة أسباب لتلوث البحار',c:1},{t:'طرح الإشكالية: كيف نحمي بيئتنا؟',c:0},
+  {t:'أمثلة عن آثار التلوث على الصحة',c:1},{t:'دعوة القارئ إلى المحافظة على البيئة',c:2},{t:'تلخيص أهم الحلول المقترحة',c:2}],
+  why:'المقدمة تمهّد وتطرح الإشكالية، والعرض يفصّل الأسباب والآثار والأمثلة، والخاتمة تلخّص وتدعو.'},
+ {id:'u2a5',type:'write',t:'خطّتي',q:'خطّط لنص عنوانه: <b>فضل العلم على الإنسان</b>. اكتب في كل سطر فكرة رئيسية (ثلاث أفكار على الأقل) مرتبة منطقيًا.',rows:5,
+  hints:['فكّر: ما فضل العلم في الصحة؟ في الاتصال؟ في الصناعة؟','هل هناك مخاطر ينبغي التنبيه إليها؟','رتّب الأفكار من الأهم إلى الأقل أهمية.'],
+  k:[['ثلاثة أسطر على الأقل (فكرة في كل سطر)',{lines:3}],['كلمات كافية للتعبير (15 كلمة فأكثر)',{w:15}]],
+  model:'<b>نموذج لموضوع آخر (الماء):</b><br>1) أهمية الماء للحياة.<br>2) مظاهر تلوثه والإسراف فيه.<br>3) طرق حمايته وترشيد استهلاكه.'}
+ ]},
+/* ---------------------------------- 3 ---------------------------------- */
+{id:'intro',n:3,t:'أبني المقدمة',ic:'🚪',d:'التمهيد والانتقال إلى الموضوع',
+ tip:'المقدمة بابٌ إلى نصك: قصيرة، جذابة، ومتصلة بالموضوع.',
+ learn:`<p>المقدمة <b>تمهّد للموضوع وتجذب القارئ</b>، وتكون موجزة ومتصلة به. وتتكون من:</p>
+<ul><li><b>تمهيد</b> مناسب للموضوع (فكرة عامة قريبة منه).</li><li><b>انتقال تدريجي</b> إلى الفكرة الأساسية.</li><li><b>طرح الإشكالية</b> أو تقديم القضية التي سيعالجها النص (عند ملاءمة ذلك).</li></ul>
+<p>جرّب بنفسك: اضغط على كل جزء من المقدمة الآتية لمعرفة دوره.</p>`,
+ anat:[{t:'لم يعد الإنسان المعاصر بمنأى عن سيل الأخبار والصور التي تحاصره من كل جانب.',r:'التمهيد',tip:'فكرة عامة قريبة من الموضوع تفتح الباب أمام القارئ.'},
+  {t:'ومع هذا الانتشار الواسع أصبحت وسائل الإعلام شريكًا حقيقيًا في تشكيل آرائه وسلوكه.',r:'الانتقال',tip:'جملة تقرّب القارئ من القضية المقصودة بالتدريج (لاحظ «ومع هذا…»).'},
+  {t:'فما أهمية الإعلام في حياة المجتمع؟ وما المخاطر التي قد تنتج عن سوء استعماله؟',r:'الإشكالية',tip:'أسئلة تحدّد محاور النص (الأهمية والمخاطر) وتشوّق إلى القراءة.'}],
+ acts:[
+ {id:'u3a1',type:'order',t:'رتّب المقدمة',q:'رتّب الجمل لتكوين مقدمة سليمة (موضوع: التضامن):',
+  i:['خلق الله الإنسان كائنًا اجتماعيًا لا يستطيع العيش وحيدًا.','ومن هنا برزت قيمة التضامن رباطًا يشدّ أفراد المجتمع بعضهم إلى بعض، خاصة في أوقات الشدة.','وقد تجلّى ذلك في مواقف كثيرة لأولي العزم من الأنبياء والصالحين الذين مدّوا يد العون إلى الضعفاء.','فكيف نجسّد هذه القيمة في حياتنا اليومية؟'],
+  why:'التمهيد (الإنسان اجتماعي) ← الانتقال إلى التضامن ← تعزيز بمثال ← الإشكالية في صورة سؤال.'},
+ {id:'u3a2',type:'mcq',t:'اختر المقدمة المناسبة',q:'اكتب مقدمة لنص عن <b>التلوث البيئي</b>. أي المقدمات الآتية مناسبة؟',
+  o:[['أحب كرة القدم كثيرًا وأتابع مبارياتها كل أسبوع.','خارجة عن الموضوع.'],['الهواء الصافي والماء العذب من أعظم النعم، غير أن الإنسان أفسد كثيرًا منها. فما مظاهر التلوث؟ وكيف نحدّ منه؟',''],['أولًا: للتلوث أسباب كثيرة منها الدخان والنفايات، وثانيًا: له آثار على الصحة…','تدخل في تفاصيل العرض مباشرة دون تمهيد.'],['كان يا ما كان في قديم الزمان…','أسلوب قصصي لا يلائم النص التفسيري.']],a:1,
+  why:'المقدمة الصحيحة تمهّد بفكرة عامة (النعم)، وتنتقل (غير أن الإنسان أفسدها)، وتطرح إشكالية بسؤالين.'},
+ {id:'u3a3',type:'fill',t:'أكمل المقدمة',q:'اختر العبارة المناسبة في كل فراغ:',
+  x:'تُمثّل الصناعات التقليدية جزءًا أصيلًا من تراثنا، {{غير أن|لذلك|أولًا}} كثيرًا منها بدأ يندثر أمام الصناعات الحديثة. {{فما|متى|أين}} أهمية هذه الحرف؟ {{وكيف|وأين|وكم}} نحافظ عليها؟',
+  why:'«غير أن» أداة استدراك تناسب التحوّل من المدح إلى الخطر، و«ما» تسأل عن الأهمية، و«كيف» تسأل عن طريقة المحافظة.'},
+ {id:'u3a4',type:'multi',t:'اكتشف الخلل',ctx:'«تحدثنا في الدرس الماضي عن الهجرة. الهجرة غير الشرعية تكون عبر البحر في قوارب الموت. أولًا السبب هو البطالة وثانيًا هو ضعف الأجور وثالثًا هو الرغبة في المغامرة…»',q:'ما عيوب هذه «المقدمة»؟ اختر كل ما ينطبق:',
+  o:[['تبدأ بالتفاصيل دون تمهيد مناسب',true,''],['تدخل في عرض الأسباب بدل الاكتفاء بالتمهيد',true,''],['تخلو من إشكالية تحدّد محاور النص',true,''],['لغتها غير فصيحة',false,'اللغة سليمة؛ العيب في البناء لا في اللغة.']],
+  why:'المقدمة تمهّد وتطرح القضية؛ أما الأسباب والتفاصيل فمكانها العرض.'},
+ {id:'u3a5',type:'write',t:'أكتب مقدمتي',q:'اكتب مقدمة لنص موضوعه: <b>أهمية العلم في حياة الإنسان</b>.',rows:6,
+  hints:['ابدأ بتمهيد عام (مثلًا عن حاجة الإنسان إلى المعرفة).','انتقل تدريجيًا إلى العلم وأثره.','اطرح سؤالًا أو إشكالية تشوّق إلى القراءة.','لا تدخل في التفاصيل ولا الأمثلة (مكانها العرض).'],
+  k:[['25 كلمة على الأقل',{w:25}],['جملتان على الأقل (تمهيد ثم انتقال)',{s:2}],['إشكالية في صورة سؤال (؟)',{re:'[؟?]'}],['موجزة (أقل من 90 كلمة)',{max:90}]],
+  model:'<b>نموذج لموضوع آخر (القراءة):</b> «تفتح الكتب أبوابها لكل من يطرقها، وتهب القارئ عمرًا فوق عمره. ومع ذلك، ابتعد كثير من الشباب عنها وانشغلوا بالشاشات. فما فضل القراءة على الإنسان؟ وكيف نعيدها إلى حياتنا؟»'}
+ ]},
+/* ---------------------------------- 4 ---------------------------------- */
+{id:'body',n:4,t:'أطوّر العرض',ic:'🏗️',d:'الفقرات، الروابط، الحجج والأمثلة',
+ tip:'العرض قلب النص: فكرة واحدة في كل فقرة، مع شرحها ودعمها بمثال.',
+ learn:`<p>العرض هو الجزء الأساسي من النص، وفيه تعالج الموضوع وتطوّر الأفكار وفق <b>تسلسل منطقي</b>. القاعدة: <b>لكل فكرة فقرة</b>، وبناء الفقرة:</p>
+<ol><li><b>الفكرة الرئيسية</b> في جملة واضحة.</li><li><b>الشرح والتفصيل</b>.</li><li><b>المثال أو الحجة</b> (أو الوصف/الحوار/السرد حسب النمط).</li><li><b>جملة ربط أو نتيجة</b> تنقل إلى الفكرة التالية.</li></ol>
+<p>وتجنّب <b>التكرار</b> و<b>الحشو</b> و<b>الخروج عن الموضوع</b>. اضغط على أجزاء الفقرة لترى دور كل جزء.</p>`,
+ anat:[{t:'أولًا، تُسهم وسائل الإعلام في نشر المعرفة وتثقيف الأفراد.',r:'الفكرة الرئيسية',tip:'جملة قصيرة تحدّد موضوع الفقرة كلها (مع رابط الترتيب «أولًا»).'},
+  {t:'فهي تنقل إليهم الأخبار والمعلومات في مختلف المجالات بسرعة كبيرة.',r:'الشرح',tip:'تفصيل الفكرة وبيان كيف ولماذا (لاحظ «فهي…»).'},
+  {t:'فمثلًا، تتيح البرامج الوثائقية للمشاهد التعرف على حضارات وبلدان لم يزرها.',r:'المثال',tip:'دليل ملموس يقنع القارئ (لاحظ «فمثلًا»).'},
+  {t:'ولذلك أصبح الإعلام مصدرًا لا غنى عنه للمعرفة.',r:'النتيجة',tip:'جملة تختم الفقرة وتمهّد للتي بعدها (لاحظ «ولذلك»).'}],
+ acts:[
+ {id:'u4a1',type:'order',t:'ترتيب الأفكار',q:'رتّب أفكار العرض في نص عن <b>الإعلام</b> ترتيبًا منطقيًا:',
+  i:['تعريف الإعلام وبيان وظائفه','أهميته في نشر المعرفة','دوره في توعية المجتمع','مخاطره: نشر الأخبار الكاذبة','مخاطره: الإدمان وضياع الوقت','سبل الاستعمال الرشيد'],
+  why:'نعرّف ثم نذكر الإيجابيات ثم السلبيات ثم الحلول (الاستعمال الرشيد).'},
+ {id:'u4a2',type:'order',t:'بناء الفقرة',q:'رتّب الجمل لتكوين فقرة متماسكة:',
+  i:['تفتح القراءة أمام الإنسان أبوابًا واسعة من المعرفة.','فمن خلالها يطّلع على تجارب الآخرين وأفكارهم دون أن يغادر مكانه.','ومثال ذلك أن قارئ كتب الرحلات يتعرف على عادات الشعوب وثقافاتها.','لذلك ينبغي أن نجعل القراءة عادة يومية.'],
+  why:'فكرة ← شرح ← مثال ← نتيجة.'},
+ {id:'u4a3',type:'fill',t:'أكمل الروابط',q:'اختر الرابط المناسب للمعنى في كل فراغ:',
+  x:'{{أولًا|أخيرًا|لذلك}}: يُعدّ الماء أساس الحياة، {{إذ|لكن|ثم}} لا يستطيع كائن حي أن يعيش بدونه. {{إضافةً إلى ذلك|غير أنّ|لذلك}} يدخل في الفلاحة والصناعة. {{غير أن|لأن|إضافة}} هذه النعمة مهددة بالتلوث والإسراف، {{لذلك|بينما|لكن}} وجب ترشيد استهلاكها.',
+  why:'«أولًا» للبداية، «إذ» للتعليل، «إضافةً إلى ذلك» للإضافة، «غير أن» للاستدراك، «لذلك» للنتيجة.'},
+ {id:'u4a4',type:'match',t:'اختر الدليل المناسب',q:'اربط كل فكرة بالمثال أو الحجة الأنسب لها:',
+  p:[['الإعلام يساهم في التوعية الصحية','حملات التلقيح التي تبثها القنوات والإذاعات'],['الأخبار الزائفة تضلل الرأي العام','انتشار إشاعات على مواقع التواصل دون التثبت من مصدرها'],['الهجرة غير الشرعية خطر على الشباب','غرق قوارب مهاجرين في عرض البحر'],['التضامن يخفف آلام المنكوبين','قوافل مساعدات تصل إلى المناطق المتضررة من الزلزال'],['العلم يسهّل حياة الإنسان','أجهزة طبية حديثة تنقذ حياة المرضى']],
+  why:'المثال الجيد يرتبط بالفكرة ارتباطًا مباشرًا ويجعلها محسوسة.'},
+ {id:'u4a5',type:'mcq',t:'اكتشف الفقرة الضعيفة',ctx:'«الرياضة مفيدة للجسم. الرياضة مفيدة للجسم لأنها مفيدة. وهي مفيدة أيضًا. والرياضة مفيدة كثيرًا.»',q:'ما عيب هذه الفقرة؟',
+  o:[['خروج عن الموضوع','كل الجمل عن الرياضة.'],['تكرار الفكرة نفسها دون شرح أو مثال',''],['كثرة الأمثلة','لا يوجد أي مثال في الفقرة.'],['غياب علامات الوقف','العيب الأساسي في المضمون لا في الترقيم.']],a:1,
+  why:'الفقرة تكرّر «الرياضة مفيدة» أربع مرات دون أن تشرح كيف أو تقدّم مثالًا.'},
+ {id:'u4a6',type:'mcq',t:'الخروج عن الموضوع',ctx:'(1) تقوّي الرياضة العضلات وتحسّن عمل القلب. (2) وقد فاز فريقنا أمس بالمباراة بثلاثة أهداف. (3) كما تساعد على نوم هادئ وصفاء الذهن.',q:'أي الجمل خارجة عن فكرة الفقرة (فوائد الرياضة)؟',
+  o:[['الجملة (1)','تذكر فائدة للرياضة.'],['الجملة (2)',''],['الجملة (3)','تذكر فائدة للرياضة.']],a:1,
+  why:'الجملة (2) تخبر بنتيجة مباراة ولا تشرح فائدة الرياضة، فهي تشتّت الفقرة.'},
+ {id:'u4a7',type:'write',t:'أكتب فقرتي',q:'اكتب فقرة واحدة عن فكرة: <b>التضامن يخفّف آلام المحتاجين</b>.',rows:7,
+  hints:['ابدأ بالفكرة الرئيسية في جملة واضحة.','اشرحها بجملة أو جملتين.','أضف مثالًا (مثلًا: حملة تبرّع بعد كارثة).','استعمل رابطين مناسبين على الأقل.'],
+  k:[['30 كلمة على الأقل',{w:30}],['رابطان مختلفان على الأقل',{c:2}],['مثال (فمثلًا، ومثال ذلك، مثل…)',{any:['فمثلا','مثلا','مثال','ومثال ذلك','على سبيل المثال','نحو','كما في'],n:1}],['ثلاث جمل على الأقل',{s:3}]],
+  model:'<b>نموذج لفكرة أخرى (القراءة):</b> «تنمّي القراءة ثقافة الإنسان، لأنها تعرّفه بتجارب غيره. فمثلًا، يتعلّم قارئ سير العظماء كيف صبروا على الصعاب. ولذلك ينبغي أن نخصص لها وقتًا كل يوم.»'}
+ ]},
+/* ---------------------------------- 5 ---------------------------------- */
+{id:'concl',n:5,t:'أختم',ic:'🏁',d:'الاستنتاج والتلخيص وموقف مناسب',
+ tip:'الخاتمة هي آخر ما يبقى في ذهن القارئ، فاجعلها واضحة ومؤثرة.',
+ learn:`<p>الخاتمة <b>تنهي الموضوع وتلخّص أهم ما توصّل إليه الكاتب</b>، ويمكن أن تتضمن نتيجة أو نصيحة أو دعوة أو موقفًا مناسبًا.</p>
+<p class="warn"><b>تنبيه:</b> الخاتمة <u>لا تعيد العرض حرفيًا</u>، و<u>لا تفتح موضوعًا جديدًا</u>.</p>
+<p>اضغط على أجزاء هذه الخاتمة لتعرف أدوارها:</p>`,
+ anat:[{t:'وخلاصة القول إن وسائل الإعلام سلاح ذو حدين.',r:'الحكم العام',tip:'جملة تلخّص الفكرة الكبرى للنص (تبدأ بـ«وخلاصة القول»).'},
+  {t:'فهي تنشر المعرفة وتوعّي المجتمع، لكنها قد تضلّله إذا أسيء استعمالها.',r:'التلخيص',tip:'إشارة موجزة إلى أهم ما ورد في العرض دون نقله حرفيًا.'},
+  {t:'فلنكن متلقّين واعين لا مجرد مستهلكين.',r:'الدعوة',tip:'نصيحة أو موقف يترك أثرًا في القارئ.'}],
+ acts:[
+ {id:'u5a1',type:'order',t:'رتّب الخاتمة',q:'رتّب جمل الخاتمة الآتية:',
+  i:['وخلاصة القول، إن وسائل الإعلام سلاح ذو حدين.','فهي تنشر المعرفة وتوعّي المجتمع، لكنها قد تضلّله إذا أسيء استعمالها.','لذلك ينبغي أن نتحلى بالوعي وننتقي ما نتابعه.','فلنكن مستعملين واعين لا مجرد متلقين.'],
+  why:'خلاصة عامة ← تلخيص موجز ← نتيجة ← دعوة ختامية.'},
+ {id:'u5a2',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب نصًا عن <b>التلوث البيئي</b>؟',
+  o:[['وكان الشاطئ أمس ملوثًا والماء أسود والرائحة كريهة.','وصف جديد لا يصلح خاتمة.'],['وهكذا يتبيّن أن حماية البيئة مسؤولية الجميع، فلنحرص على نظافة محيطنا وترشيد استهلاكنا.',''],['ولكن ماذا عن مشكلة الفقر في العالم؟','يفتح موضوعًا جديدًا بعيدًا عن النص.'],['كما قلنا في الفقرة الأولى: التلوث هو تلوث الهواء والماء والتربة…','يعيد العرض حرفيًا.']],a:1,
+  why:'الخاتمة الصحيحة تستنتج وتدعو دون تكرار حرفي ولا فكرة جديدة.'},
+ {id:'u5a3',type:'classify',t:'مقدمة أم عرض أم خاتمة؟',q:'صنّف كل جملة بحسب موقعها في النص:',c:['مقدمة','عرض','خاتمة'],it:[
+  {t:'لا يخفى على أحد أن الإنترنت غيّر طريقة عيشنا. فما فوائده وما مخاطره؟',c:0},
+  {t:'أولًا، يتيح الإنترنت الاطلاع على المعارف بسرعة، بدليل المكتبات الرقمية.',c:1},
+  {t:'وخلاصة القول، فالإنترنت نعمة لمن أحسن استعمالها.',c:2},
+  {t:'غير أن الإفراط في استعماله يؤدي إلى العزلة، ومثال ذلك من يقضي ساعات أمام الشاشة.',c:1},
+  {t:'في عالمنا المعاصر أصبحت الشاشات رفيقة الجميع.',c:0},
+  {t:'فلنجعل من الإنترنت وسيلة للعلم لا للتسلية وحدها.',c:2}],
+  why:'المقدمة تمهّد وتسأل، والعرض يفصّل بالحجج والأمثلة، والخاتمة تستنتج وتدعو.'},
+ {id:'u5a4',type:'mcq',t:'الفكرة الجديدة',ctx:'«(1) وهكذا يتبيّن أن العلم نعمة. (2) فعلينا أن نستعمله فيما ينفع الناس. (3) وسأحدّثكم الآن عن أنواع السيارات الحديثة وأسعارها.»',q:'أي جملة تفتح فكرة جديدة لا علاقة لها بالموضوع؟',
+  o:[['الجملة (1)','تلخّص الفكرة العامة للنص.'],['الجملة (2)','تقدّم نصيحة مناسبة للخاتمة.'],['الجملة (3)','']],a:2,
+  why:'الجملة (3) تبدأ موضوعًا جديدًا (السيارات)، والخاتمة لا تفتح موضوعات جديدة.'},
+ {id:'u5a5',type:'fill',t:'أكمل الخاتمة',q:'اختر الأنسب في كل فراغ:',
+  x:'{{وخلاصة القول|أولًا|فمثلًا}} إن الهجرة غير الشرعية مغامرة خطيرة، {{لذلك|بينما|ثانيًا}} ينبغي على الشباب أن يبحثوا عن حلول داخل وطنهم {{وأن|فإن|ثم}} يجتهدوا في بناء مستقبلهم.',
+  why:'«وخلاصة القول» تفتتح الخاتمة، و«لذلك» تقدّم النتيجة، و«وأن» تعطف فعلًا منصوبًا على «أن يبحثوا».'},
+ {id:'u5a6',type:'write',t:'أكتب خاتمتي',q:'اكتب خاتمة لنص موضوعه: <b>أهمية العلم في حياة الإنسان</b>.',rows:5,
+  hints:['افتتحها بعبارة خاتمة (وخلاصة القول، وفي الختام…).','لخّص الفكرة العامة دون نقل العرض.','اختمها بنصيحة أو دعوة أو موقف.','لا تفتح فكرة جديدة.'],
+  k:[['20 كلمة على الأقل',{w:20}],['تبدأ بعبارة ختامية (خلاصة، ختامًا، نستنتج…)',{any:['خلاصه القول','وخلاصه القول','في الختام','ختاما','نستنتج','مجمل القول','وهكذا','اخيرا','يتضح'],n:1}],['تتضمن نصيحة أو دعوة (ينبغي، علينا، فلنـ…)',{any:['ينبغي','يجب','علينا','ندعو','انصح','لنحرص','فلنحرص','فلنجعل','لنجعل','فلنكن','لنكن','فلنتسلح'],n:1}]],
+  model:'<b>نموذج لموضوع آخر (القراءة):</b> «وخلاصة القول إن القراءة غذاء العقل وزاد الروح. فلنجعل لها وقتًا كل يوم، ولنحبّبها إلى أبنائنا.»'}
+ ]},
+/* ---------------------------------- 6 ---------------------------------- */
+{id:'review',n:6,t:'أراجع',ic:'✅',d:'اكتشاف الأخطاء وتحسين الإنتاج',
+ tip:'المراجعة تحوّل النص الجيد إلى نص ممتاز. خصّص لها وقتًا في كل وضعية.',
+ learn:`<p>بعد الكتابة <b>اقرأ نصك بصوت خافت</b> ثلاث مرات، في كل مرة تفحص جانبًا:</p>
+<ol><li><b>المضمون:</b> هل أجبت عن التعليمة؟ هل يوجد تكرار أو خروج عن الموضوع؟</li><li><b>البناء:</b> مقدمة فعرض فخاتمة، وفقرة لكل فكرة، وروابط مناسبة.</li><li><b>اللغة:</b> الإملاء (التاء المربوطة، الهمزات)، النحو (الإعراب، المطابقة)، علامات الوقف.</li></ol>
+<p class="warn">ملاحظة: التطبيق لا يصحّح لغتك آليًا؛ فالمراجعة اللغوية مسؤوليتك. لذلك تدرّب هنا على اكتشاف الأخطاء الشائعة.</p>`,
+ acts:[
+ {id:'u6a1',type:'multi',t:'اكتشف الأخطاء الإملائية',ctx:'«يعد التلوث مشكله خطيرة تهدد حياه الإنسان، فالدخان المتصاعد من المصانع يلوث الهواء، والنفايات ترمى في الأنهار فتصبح مياهها غير صالحه للشرب.»',q:'اختر الكلمات المكتوبة خطأً:',
+  o:[['مشكله',true,'تُكتب «مشكلة» بالتاء المربوطة.'],['خطيرة',false,''],['حياه',true,'تُكتب «حياة» بالتاء المربوطة.'],['المصانع',false,''],['صالحه',true,'تُكتب «صالحة» بالتاء المربوطة.'],['الأنهار',false,'']],
+  why:'في آخر الأسماء المؤنثة نكتب التاء المربوطة (ة) وليس الهاء (ه).'},
+ {id:'u6a2',type:'mcq',t:'علامات الوقف',q:'أي الجمل مضبوطة الترقيم؟',
+  o:[['قال الصحفي ما رأيك في الهجرة','لا نقطتين بعد فعل القول، ولا علامة استفهام.'],['قال الصحفي: ما رأيك في الهجرة؟',''],['قال الصحفي؟ ما رأيك في الهجرة:','وُضعت العلامتان في غير موضعيهما.'],['قال، الصحفي ما رأيك في الهجرة.','فاصلة في غير موضعها، والسؤال يحتاج علامة استفهام.']],a:1,
+  why:'بعد فعل القول نضع النقطتين الرأسيتين (:)، وفي نهاية السؤال علامة الاستفهام (؟).'},
+ {id:'u6a3',type:'fill',t:'سلامة التراكيب',q:'اختر الضبط الصحيح:',
+  x:'حضر التلاميذ جميعًا إلا {{تلميذًا|تلميذٌ|تلميذٍ}} واحدًا. وأجتهد من أجل أن {{أحقّقَ|أحقّقُ|أحقّقْ}} حلمي.',
+  why:'المستثنى بـ«إلا» بعد كلام تام مثبت منصوب (تلميذًا)، والفعل المضارع بعد «أن» منصوب (أحقّقَ).'},
+ {id:'u6a4',type:'multi',t:'اكتشف عيوب المسودة',ctx:'«الإعلام مهم. الإعلام مهم جدًا لأنه مهم. ثم نحن نحب كرة القدم. ينتهي الموضوع هنا.»',q:'اختر عيوب هذه المسودة:',
+  o:[['تكرار الفكرة نفسها دون إضافة',true,''],['خروج عن الموضوع (كرة القدم)',true,''],['غياب مقدمة وخاتمة مناسبتين',true,''],['كثرة الحجج والأمثلة',false,'لا توجد أصلًا أي حجة أو مثال.']],
+  why:'المسودة تكرّر وتخرج عن الموضوع ولا تتضمن مقدمة ولا خاتمة ولا حججًا.'},
+ {id:'u6a5',type:'mcq',t:'حسّن الجملة',ctx:'الجملة الأصلية: «الصحافة شيء جيد وشيء مفيد وشيء حسن.»',q:'أي الصيغ تحسّنها أفضل تحسين؟',
+  o:[['الصحافة شيء جيد جدًا جدًا.','ما زالت عامة ومكررة.'],['الصحافة وسيلة مفيدة تنشر المعرفة وتوعّي القرّاء.',''],['الصحافة هي الصحافة.','لا تضيف معنى.'],['الصحافة، الصحافة، الصحافة.','تكرار بلا فائدة.']],a:1,
+  why:'استبدلنا الكلمة العامة «شيء» بعبارات دقيقة (وسيلة، تنشر، توعّي) فصارت الجملة غنية بالمعنى.'},
+ {id:'u6a6',type:'check',t:'قائمة المراجعة الذاتية',q:'اقرأ أحد نصوصك وضع علامة أمام كل ما تحققتَ منه فعلًا:',
+  l:['قرأتُ التعليمة من جديد وتأكدت أنني أجبت عن كل مطالبها.','لنصي مقدمة تمهّد للموضوع وتطرح إشكاليته.','لكل فقرة في العرض فكرة واحدة مدعومة بشرح أو مثال.','استعملت روابط متنوعة ومناسبة للمعنى.','خاتمتي تلخّص دون تكرار حرفي ولا فكرة جديدة.','راجعت الإملاء (التاء المربوطة، الهمزات) والمطابقة.','وضعتُ علامات الوقف في مواضعها.','خطي واضح ونصي مقسَّم إلى فقرات.'],
+  why:'عوّد نفسك على هذه القائمة في كل نص، فهي ما يبحث عنه المصحِّح.'}
+ ]}
+];
+/* =====================  المقاطع الثمانية  ===================== */
+const SECS=[
+{id:1,t:'قضايا اجتماعية',term:'الفصل الأول',ic:'🏘️',pat:'السرد مع الحوار والوصف',task:'إنتاج نص قصصي يغلب عليه السرد والحوار والوصف',
+ topics:'الجوار والتكافل، المرض والفقر، المواقف الإنسانية في الحي والمدرسة والأسرة.',
+ desc:'النص القصصي يروي أحداثًا تقع لشخصيات في زمان ومكان، وتتخللها حوارات بين الشخصيات وأوصاف تقرّب المشهد من القارئ.',
+ feat:['أحداث متسلسلة زمنيًا: بداية فعقدة فحل.','شخصيات وزمان ومكان واضحة.','حوار بين الشخصيات بعلامتي « » بعد النقطتين وأفعال القول (قال، أجاب، تساءل).','وصف يعرّف بالشخصية أو المكان (نعوت، ألوان، هيئة).','أفعال ماضية وروابط زمنية (ذات يوم، وفجأة، وبعد قليل).'],
+ help:['الحوار','الوصف'],
+ phr:['ذات صباح','وفجأة','وفي الحال','قال بصوت حنون','أجاب وقد اغرورقت عيناه','وهكذا تعلّمنا أن'],
+ ex:{intro:'في حيّنا القديم، حيث تتجاور البيوت وتتقاسم الهموم، وقعت قبل أيام حادثة لا تُنسى.',
+  body:['كان الصباح باردًا، وكان الجد مسعود، ذو اللحية البيضاء والظهر المنحني، يقف أمام باب جارته الأرملة. طرق الباب بيد مرتجفة وقال بصوت حنون: «هل تحتاجين إلى شيء يا ابنتي؟»','أجابت وقد اغرورقت عيناها بالدموع: «لقد نفدت مؤونتنا وانطفأت المدفأة يا عمّاه». فأسرع الجد إلى الجيران، وما هي إلا ساعة حتى امتلأ بيتها خبزًا وحطبًا ودفئًا.'],
+  concl:'وهكذا تعلّمنا أن الجار الصالح سند لا يُقدَّر بثمن.',
+  notes:['السرد: أحداث مرتبة بروابط زمنية («وما هي إلا ساعة حتى…»).','الوصف: «ذو اللحية البيضاء والظهر المنحني».','الحوار: كلام الشخصيتين بين « » بعد النقطتين.']},
+ acts:[
+  {id:'s1a1',type:'order',t:'رتّب أحداث القصة',q:'رتّب الأحداث (بداية ← عقدة ← تطوّر ← نهاية):',i:['في صباح بارد وقف الجد مسعود أمام باب جارته الأرملة.','سألها عن حالها فأخبرته أن البيت بلا طعام ولا دفء.','أسرع الجد إلى بقية الجيران وجمع منهم مؤونة وحطبًا.','عاد بعد ساعة وقد امتلأ بيتها بالخير، فبكت فرحًا وشكرته.'],why:'القصة تبدأ بعرض الموقف، ثم تظهر العقدة (الحاجة)، ثم يتطوّر الحدث بالفعل، وتنتهي بالحل والأثر.'},
+  {id:'s1a2',type:'classify',t:'سرد أم حوار أم وصف؟',q:'صنّف كل جملة:',c:['سرد','حوار','وصف'],it:[
+   {t:'قال الجد: «هل تحتاجين إلى مساعدة؟»',c:1},{t:'كان الحي ضيقًا تتزاحم فيه البيوت القديمة ذات الأبواب الخشبية.',c:2},{t:'خرج الولد مسرعًا ثم عاد بعد قليل ومعه الطبيب.',c:0},
+   {t:'أجابت الأم وهي تبتسم: «شكرًا لك يا بني».',c:1},{t:'كانت عيناه واسعتين وشعره أبيض كالثلج.',c:2},{t:'وفجأة سمع الجميع صرخة قادمة من الطابق الثاني.',c:0}],why:'السرد يروي الأحداث، والحوار يسجّل كلام الشخصيات بعلامات الحوار، والوصف يصوّر الهيئة والمكان.'},
+  {id:'s1a3',type:'fill',t:'أكمل المقطع القصصي',q:'اختر الأنسب:',x:'{{ذات يوم|لذلك|أولًا}} خرجت سلمى إلى السوق، {{وفجأة|لأن|إذن}} سمعت صوت طفل يبكي. {{فاقتربت|فلأن|فنتيجة}} منه وقالت{{:|؟|.}} «ما بك يا صغيري؟»',why:'«ذات يوم» و«فجأة» روابط زمنية للسرد، وبعد فعل القول نضع النقطتين قبل الكلام المنقول.'},
+  {id:'s1a4',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لقصة عن شاب ساعد مسنًّا على عبور الطريق:',o:[['أحب كرة القدم كثيرًا وأتابع مبارياتها كل أسبوع.','خارجة عن الحادثة التي ستُروى.'],['أولًا قال الشاب: «تعال يا جدي» وثانيًا أمسك بيده وثالثًا عبرا الطريق.','تسرد التفاصيل والحوار مباشرة دون تمهيد للزمان والمكان.'],['في صباح مزدحم من صباحات المدينة، حيث تتسابق السيارات ويسرع الناس إلى أعمالهم، وقعت أمامي حادثة صغيرة علّمتني درسًا كبيرًا.','']],a:2,why:'مقدمة القصة تمهّد للزمان والمكان وتشوّق إلى الحدث دون أن تروي كل شيء.'},
+  {id:'s1a5',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب هذه القصة؟',o:[['وفجأة ظهر لص يركض في الشارع وبدأت مغامرة جديدة.','تفتح حدثًا جديدًا بدل إنهاء القصة.'],['انتهى الحوار.','ختام باهت بلا عبرة.'],['وهكذا عرفت أن كلمة طيبة ويدًا ممدودة قد تغيّران يوم إنسان بأكمله.','']],a:2,why:'خاتمة القصة تُنهي الأحداث وتقدّم عبرة أو أثرًا.'}
+ ],
+ sit:{sup:'أثناء عودتك من المدرسة رأيت رجلًا مسنًّا يحاول عبور الطريق وسط ازدحام السيارات، فأسرع شاب إلى مساعدته وتبادلا حديثًا لطيفًا.',ins:'اكتب نصًا قصصيًا تروي فيه هذه الحادثة، موظفًا الحوار والوصف.',
+  plan:['حدّد الشخصيات والزمان والمكان.','رتّب الأحداث: بداية فعقدة فحل.','أدرج حوارًا قصيرًا بعلامات الحوار.','صِف شخصية أو مكانًا بنعوت دقيقة.'],hi:'مهّد للزمان والمكان وشوّق إلى الحدث.',hb:'اسرد الأحداث بالتتابع، وأدرج الحوار والوصف في مواضعها.',hc:'اختم بعبرة أو أثر الحادثة.'},sig:['narr','dialogue','desc']},
+
+{id:2,t:'الإعلام والمجتمع',term:'الفصل الأول',ic:'📰',pat:'التفسير مع الحجاج',task:'كتابة نص تفسيري حجاجي',
+ topics:'الصحافة، الإعلام وأثره في المجتمع، ثقافة الصورة.',
+ desc:'النص التفسيري الحجاجي يشرح قضية (ما هي؟ لماذا؟ كيف؟) ثم يدعم الموقف بحجج وأمثلة وشواهد تقنع القارئ.',
+ feat:['عرض القضية وتفسيرها بالتعليل (لأن، إذ، بسبب).','حجج مدعّمة بأمثلة وشواهد وأرقام.','روابط الاستدراك والنتيجة (غير أن، لذلك، ومن ثمّ).','موقف واضح ينتهي بنتيجة.','أسلوب خبري موضوعي.'],
+ help:['التفسير (الأساس)','الحجاج (الدعم)'],
+ phr:['لأنه','بدليل أن','فمثلًا','غير أن','ومن ثمّ','وخلاصة القول'],
+ ex:{intro:'أصبحت وسائل الإعلام جزءًا من يوم الإنسان، فما أهميتها؟ وما مخاطر سوء استعمالها؟',
+  body:['أولًا، يسهم الإعلام في نشر المعرفة وتثقيف الناس، لأنه ينقل إليهم الأخبار والمعلومات بسرعة. فمثلًا، تتيح البرامج الوثائقية للمشاهد أن يتعرف على حضارات لم يزرها.','غير أن الإعلام قد يتحول إلى وسيلة تضليل إذا غابت المصداقية، بدليل انتشار الإشاعات على مواقع التواصل قبل التثبت منها. ومن ثمّ وجب التحقق من الخبر قبل نشره.'],
+  concl:'وخلاصة القول إن الإعلام سلاح ذو حدين، فلنكن متلقّين واعين.',
+  notes:['التفسير: «لأنه ينقل إليهم…» يبيّن سبب الأهمية.','الحجة والمثال: «فمثلًا…» و«بدليل…».','الاستدراك: «غير أن…» ينقلنا إلى المخاطر.']},
+ acts:[
+  {id:'s2a1',type:'order',t:'رتّب بناء الحجاج',q:'رتّب عناصر العرض الحجاجي:',i:['عرض القضية: الإعلام ضروري للمجتمع','الحجة الأولى: ينشر المعرفة','المثال: البرامج الوثائقية','الاستدراك: غير أن سوء الاستعمال يضلل','الحجة الثانية مع مثال: الأخبار الزائفة','النتيجة: الاستعمال الواعي للإعلام'],why:'القضية ثم الحجة فالمثال، ثم الاستدراك وحجة مقابلة، ثم نتيجة تحسم الموقف.'},
+  {id:'s2a2',type:'match',t:'ما نوع الحجة؟',q:'طابق كل عبارة مع نوع الحجة:',p:[['ومثال ذلك قناة تعليمية تبثّ دروسًا للتلاميذ','حجة بالمثال'],['قال تعالى: ﴿إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا﴾','حجة بالشاهد'],['تشير إحصائيات رسمية إلى ارتفاع عدد مستعملي الإنترنت','حجة بالإحصاء'],['لأن الخبر غير الموثوق قد يؤدي إلى بلبلة الرأي العام','حجة بالتعليل']],why:'تتنوع الحجج بين مثال محسوس، وشاهد (آية أو قول مأثور)، وإحصاء، وتعليل منطقي.'},
+  {id:'s2a3',type:'fill',t:'أكمل بروابط التفسير والحجاج',q:'اختر الأنسب:',x:'الإعلام ضروري {{لأنه|لكن|ثم}} ينشر الوعي، {{غير أنه|لذلك|أولًا}} قد يتحول إلى وسيلة تضليل إذا غابت المصداقية، {{ومن ثمّ|لكن|بينما}} وجب التثبت من الأخبار.',why:'«لأنه» للتعليل، «غير أنه» للاستدراك، «ومن ثمّ» للنتيجة.'},
+  {id:'s2a4',type:'mcq',t:'اختر الفقرة المدعَّمة',q:'أي الفقرات تدعم الفكرة بحجة ومثال؟',o:[['الإعلام مهم جدًا. لا أحد ينكر ذلك. كلنا نعرف أنه مهم.','تكرار دون حجة.'],['يساهم الإعلام في التوعية الصحية، لأنه يوصل الإرشادات إلى الجميع. فمثلًا، تبثّ الإذاعات حملات للتلقيح تصل إلى القرى البعيدة.',''],['الإعلام موجود منذ زمن طويل وقد تغيّرت وسائله كثيرًا.','معلومة عامة لا تدعم فكرة ولا تقنع.']],a:1,why:'الفقرة الحجاجية تتضمن فكرة وتعليلًا ومثالًا.'},
+  {id:'s2a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص حجاجي عن الإعلام:',o:[['الإعلام هو التلفزيون والإذاعة والجرائد.','تعريف جاف بلا تمهيد ولا إشكالية.'],['لم يعد الإنسان المعاصر بمنأى عن سيل الأخبار والصور التي تحاصره، فقد أصبحت وسائل الإعلام جزءًا من يومه. فما أهمية هذا الإعلام؟ وما مخاطره؟',''],['اشترى أبي تلفازًا جديدًا أمس وجلسنا نشاهده.','سرد خارج النمط المطلوب.']],a:1,why:'المقدمة الحجاجية تمهّد وتطرح القضية في صورة إشكالية.'},
+  {id:'s2a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب هذا النص؟',o:[['كما قلنا في الفقرة الأولى: الإعلام ينشر المعرفة وكما قلنا في الثانية: الإعلام يضلل.','يعيد العرض حرفيًا.'],['أما الرياضة فهي أيضًا مهمة جدًا للشباب.','يفتح موضوعًا جديدًا.'],['وخلاصة القول إن الإعلام سلاح ذو حدّين: ينفع إذا صدق، ويضرّ إذا ضلّل؛ فلنكن متلقّين واعين.','']],a:2,why:'الخاتمة تلخّص الموقف وتنتهي بنتيجة ودعوة.'}
+ ],
+ sit:{sup:'تنتشر في بلادنا القنوات والصحف ومواقع التواصل التي أصبحت تؤثر في أفكار الشباب وسلوكاتهم، فمنهم من يستفيد منها ومنهم من يقع ضحية أخبار زائفة.',ins:'اكتب نصًا تفسيريًا حجاجيًا تبيّن فيه أهمية الإعلام وتوضح مخاطره، مدعّمًا رأيك بالحجج والأمثلة.',
+  plan:['حدّد المحورين: الأهمية والمخاطر.','لكل محور حجة ومثال.','أدخل استدراكًا (غير أن…) للانتقال إلى المخاطر.','اختم بنتيجة وموقف.'],hi:'مهّد بانتشار وسائل الإعلام واطرح إشكالية.',hb:'فقرة للأهمية بحجة ومثال، وأخرى للمخاطر بحجة ومثال.',hc:'لخّص الموقف واقترح استعمالًا واعيًا.'},sig:['explain','argue']},
+
+{id:3,t:'التضامن الإنساني',term:'الفصل الأول',ic:'🤝',pat:'التفسير مع التوجيه',task:'كتابة نص تفسيري توجيهي',
+ topics:'التضامن الإنساني ومساعدة الآخرين ومواقف أولي العزم.',
+ desc:'النص التفسيري التوجيهي يشرح قيمة أو ظاهرة ثم يوجّه القارئ بنصائح وإرشادات تساعده على التصرف الصحيح.',
+ feat:['تفسير القيمة: معناها وأسبابها وفوائدها.','توجيه القارئ بالنصح والأمر والنهي بلطف.','أمثلة من مواقف أولي العزم ومن الواقع.','أساليب الأمر والنهي والشرط (ينبغي، لا تتردد، إن…).','نبرة ناصحة غير متعالية.'],
+ help:['التوجيه'],
+ phr:['ينبغي أن','علينا أن','لا تتردد في','أنصحك بـ','فلنحرص على','يستحسن'],
+ ex:{intro:'يولد الإنسان محتاجًا إلى غيره، وتشتد حاجته إلى العون في المحن. فما التضامن؟ وكيف نجسّده؟',
+  body:['التضامن شعور بالمسؤولية تجاه الآخرين يدفع صاحبه إلى مساعدتهم، وهو يخفف آلام المنكوبين لأنه يشعرهم بأنهم ليسوا وحدهم. ومن ذلك موقف الأنبياء أولي العزم الذين صبروا وواسوا أقوامهم.','لذا ينبغي أن نبادر إلى مساعدة المحتاجين دون انتظار شكر، وأن نشارك في الحملات التطوعية في مدارسنا وأحيائنا.'],
+  concl:'فلنجعل التضامن عادة يومية، فبه تقوى المجتمعات.',
+  notes:['التفسير ثم التوجيه: الفقرة الأولى تشرح، والثانية توجّه.','أفعال التوجيه: «ينبغي أن نبادر…».','المثال: موقف أولي العزم.']},
+ acts:[
+  {id:'s3a1',type:'classify',t:'تفسير أم توجيه؟',q:'صنّف الجمل:',c:['تفسير','توجيه'],it:[
+   {t:'التضامن شعور بالمسؤولية تجاه الآخرين يدفع الفرد إلى مساعدتهم.',c:0},{t:'ينبغي أن نسارع إلى مساعدة المحتاجين دون انتظار الشكر.',c:1},{t:'يخفف التضامن آلام المنكوبين لأنه يشعرهم بأنهم ليسوا وحدهم.',c:0},
+   {t:'لا تتردد في مدّ يد العون لجارك.',c:1},{t:'تقوم الجمعيات الخيرية بجمع التبرعات وتوزيعها.',c:0},{t:'فلنشارك في الحملات التطوعية في مدرستنا.',c:1}],why:'التفسير يخبر ويعلّل، والتوجيه يأمر وينصح (ينبغي، لا تتردد، فلنـ…).'},
+  {id:'s3a2',type:'order',t:'رتّب الفقرة',q:'رتّب الجمل لتكوين فقرة تفسيرية توجيهية:',i:['يُعدّ التضامن شعورًا بالمسؤولية يدفع الفرد إلى مساعدة غيره.','وسبب أهميته أنه يخفف آلام المنكوبين ويشعرهم بأنهم ليسوا وحدهم.','ومن ذلك مواقف الأنبياء أولي العزم الذين صبروا وواسوا أقوامهم.','لذا ينبغي أن نبادر إلى مساعدة المحتاجين دون انتظار شكر.'],why:'نعرّف ثم نعلّل ثم نمثّل، وننتهي بالتوجيه.'},
+  {id:'s3a3',type:'fill',t:'أكمل بأسلوب التوجيه',q:'اختر الأنسب:',x:'{{عليك|إليك|منك}} أن تساعد المحتاج، {{ولا|ولم|ولن}} تنتظر مكافأة، {{فإن|ثم|أولًا}} أجر العطاء عظيم.',why:'«عليك أن» صيغة توجيه، و«لا تنتظر» نهي، و«فإن» تعليل للنصيحة.'},
+  {id:'s3a4',type:'mcq',t:'نبرة التوجيه',q:'أي العبارات توجّه القارئ بأسلوب مهذب؟',o:[['يجب عليك أن تفعل ما أقول فورًا وإلا ندمت.','تهديد لا نصح.'],['حبّذا لو بادرنا إلى زيارة جارنا المريض وسؤاله عن حاجته.',''],['الجار المريض مشكلة كبيرة.','لا توجيه فيها.'],['لا يهمني أمر الناس.','موقف سلبي يناقض التضامن.']],a:1,why:'التوجيه الناجح لطيف ومقنع ويشرك الكاتب مع القارئ.'},
+  {id:'s3a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص عن التضامن:',o:[['ساعد الناس مهم.','قصيرة جدًا لا تمهّد ولا تطرح إشكالية.'],['سأقدّم لكم الآن عشر نصائح للتضامن: الأولى…','تدخل في التوجيه مباشرة.'],['يولد الإنسان ضعيفًا محتاجًا إلى غيره، وتشتد حاجته إلى العون في أوقات المحن. ومن هنا تبرز قيمة التضامن؛ فما معناه؟ وكيف نجسّده في حياتنا؟','']],a:2,why:'مقدمة تمهّد ثم تنتقل ثم تطرح إشكالية.'},
+  {id:'s3a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب النص؟',o:[['التضامن كلمة جميلة والسلام.','ختام ضعيف بلا تلخيص أو توجيه.'],['إن التضامن رباط يقوّي المجتمع ويخفف المحن؛ فلنبادر جميعًا إلى مدّ يد العون كلما استطعنا.',''],['ولكن ما رأيكم في الهجرة؟','موضوع جديد.']],a:1,why:'الخاتمة تلخّص وتوجّه في آن.'}
+ ],
+ sit:{sup:'ضرب الزلزال منطقة من البلاد فتضررت مئات العائلات، وهبّ المتطوعون لمساعدتها.',ins:'اكتب نصًا تفسيريًا توجيهيًا تبيّن فيه معنى التضامن وفوائده، وتوجّه زملاءك إلى سبل المشاركة في مساعدة المنكوبين.',
+  plan:['عرّف التضامن وعلّل أهميته.','اذكر مثالًا (أولو العزم أو الزلزال).','وجّه القارئ بثلاث نصائح عملية.','اختم بدعوة.'],hi:'مهّد بحاجة الإنسان إلى غيره واطرح السؤال.',hb:'فقرة تفسيرية ثم فقرة توجيهية بأفعال الأمر والنصح.',hc:'لخّص ثم ادعُ إلى التضامن.'},sig:['explain','direct']},
+
+{id:4,t:'شعوب العالم',term:'الفصل الثاني',ic:'🌍',pat:'التفسير مع الوصف',task:'كتابة نص تفسيري وصفي',
+ topics:'التعريف بالشعوب والثقافات والحضارات.',
+ desc:'النص التفسيري الوصفي يعرّف بشعب أو حضارة بوصف موقعه وعاداته ولباسه، ويفسّر أسباب ما يميّزه.',
+ feat:['وصف منظّم من العام إلى الخاص (الموقع ثم العادات).','تفسير لأسباب الظواهر الثقافية (لماذا؟).','نعوت وصور بلاغية بسيطة.','أفعال مضارعة وجمل اسمية وصفية.','حياد واحترام لكل الشعوب.'],
+ help:['الوصف (الأساس)','التفسير'],
+ phr:['يقع في','يتميّز بـ','تكسوه','وذلك بسبب','ومن عاداتهم','وهكذا نرى أن'],
+ ex:{intro:'تزخر الأرض بشعوب متنوعة، ولكل شعب عاداته وأزياؤه. فلنتعرف إلى الشعب الياباني.',
+  body:['يقع اليابان في شرق آسيا، وتحيط به البحار من كل جانب، وتتميز مدنه بشوارع نظيفة وبيوت خشبية صغيرة تتوسطها حدائق هادئة.','ويحرص اليابانيون على النظام واحترام الوقت، وذلك لأن التربية تغرس فيهم هذه القيم منذ الصغر. ومن عاداتهم تحية الآخرين بانحناءة خفيفة.'],
+  concl:'وهكذا نرى أن اختلاف الشعوب ثراء للإنسانية.',
+  notes:['الوصف: «شوارع نظيفة وبيوت خشبية صغيرة».','التفسير: «وذلك لأن التربية تغرس فيهم…».','الانتقال من العام (الموقع) إلى الخاص (العادات).']},
+ acts:[
+  {id:'s4a1',type:'order',t:'رتّب عناصر التعريف',q:'رتّب فقرات نص تعريفي بشعب من الشعوب:',i:['موقع الشعب وعدد سكانه ولغته','مظاهر العيش: المسكن والأزياء','العادات والتقاليد','تفسير: لماذا يحرصون عليها؟','خلاصة: احترام تنوع الشعوب'],why:'نصف من العام إلى الخاص، ثم نفسّر، ثم نختم.'},
+  {id:'s4a2',type:'classify',t:'وصف أم تفسير؟',q:'صنّف الجمل:',c:['وصف','تفسير'],it:[
+   {t:'يقع اليابان في شرق آسيا وتحيط به البحار.',c:0},{t:'يحرص اليابانيون على النظام لأن التربية تغرس فيهم احترام الوقت منذ الصغر.',c:1},{t:'يرتدي الناس ثيابًا ملونة مطرزة بخيوط ذهبية.',c:0},
+   {t:'تنوّعت عادات الشعوب بسبب اختلاف البيئة والتاريخ.',c:1},{t:'تتميز مدنهم بشوارع نظيفة وبيوت خشبية صغيرة.',c:0},{t:'انتقلت الحضارات بالتجارة، ولذلك تتشابه بعض عاداتها.',c:1}],why:'الوصف يصوّر الهيئة والمكان، والتفسير يعلّل (لأن، بسبب، لذلك).'},
+  {id:'s4a3',type:'fill',t:'أكمل التعريف',q:'اختر الأنسب:',x:'يقع هذا البلد في شرق آسيا، وتتميّز بيوته بالبساطة، {{وذلك بسبب|وذلك رغم|وذلك ثم}} ميل أهله إلى الهدوء. {{أما|لأن|حتى}} في اللباس فيحرصون على ارتداء الزي التقليدي في المناسبات.',why:'«وذلك بسبب» تفسير، و«أما…ف» تنقل من جانب إلى آخر في الوصف.'},
+  {id:'s4a4',type:'mcq',t:'الجملة الوصفية الأجود',q:'أي الجمل أغنى وصفًا؟',o:[['البلد جميل.','عامة بلا تفاصيل.'],['تمتد في هذا البلد سهول خضراء تتخللها بيوت خشبية صغيرة ذات أسقف مائلة.',''],['هناك أشياء كثيرة في البلد.','غامضة لا تصف شيئًا.']],a:1,why:'الوصف الجيد يستعمل نعوتًا وتفاصيل محسوسة.'},
+  {id:'s4a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص عن شعب من الشعوب:',o:[['الشعب الياباني شعب ناجح وكفى.','حكم مجمل بلا تمهيد.'],['تزخر الأرض بشعوب متنوعة الألوان والثقافات واللغات، ولكل شعب عاداته وأزياؤه. فكيف نعرّف بشعب من الشعوب؟',''],['في ذلك اليوم ركبت الطائرة وسافرت إلى بلد بعيد.','سرد خارج النمط.']],a:1,why:'المقدمة تمهّد للتنوع الإنساني وتطرح سؤال التعريف.'},
+  {id:'s4a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب النص؟',o:[['هذا كل ما أعرفه عن هذا الشعب.','ختام ضعيف بلا استنتاج.'],['وهكذا يتبيّن أن اختلاف الشعوب في عاداتها ثراء للإنسانية، وأن معرفتنا بها تدعونا إلى احترامها.',''],['وأخيرًا أنصحكم بشراء الكتب.','خارج الموضوع.']],a:1,why:'الخاتمة تستنتج قيمة التعارف بين الشعوب.'}
+ ],
+ sit:{sup:'أقامت مدرستك أسبوعًا ثقافيًا للتعريف بشعوب العالم، وكلّفك المعلم بتقديم شعب من الشعوب (اختر ما شئت) لزملائك.',ins:'اكتب نصًا تفسيريًا وصفيًا تعرّف فيه بهذا الشعب (موقعه، عاداته، لباسه) وتفسّر ما يميّزه.',
+  plan:['اختر الشعب وحدّد موقعه.','صِف المسكن واللباس.','اذكر عادة أو عادتين وفسّر سببهما.','اختم بقيمة التعايش.'],hi:'مهّد بتنوع الشعوب ثم قدّم الشعب المختار.',hb:'فقرة وصفية (الموقع والمسكن واللباس) وفقرة تفسيرية (العادات وأسبابها).',hc:'استنتج قيمة احترام الشعوب.'},sig:['desc','explain']},
+
+{id:5,t:'العلم والتقدم التكنولوجي',term:'الفصل الثاني',ic:'🔬',pat:'التفسير مع الحجاج والتوجيه',task:'كتابة نص تفسيري علمي بالحجاج والتوجيه',
+ topics:'تفسير الظواهر والأفكار العلمية، أهمية العلم، الأخلاق والتقدم.',
+ desc:'يفسّر هذا النص فكرة علمية أو فضل العلم، ويدعم الموقف بحجج وأمثلة، ثم يوجّه القارئ إلى حسن استعمال التكنولوجيا.',
+ feat:['تفسير الفكرة العلمية بوضوح.','حجج وأمثلة من الطب والاتصال والصناعة.','موازنة بين الفوائد والمخاطر والأخلاق.','توجيه لحسن الاستعمال.','روابط الاستدراك والنتيجة.'],
+ help:['الحجاج','التوجيه'],
+ phr:['يدلّ على','بدليل','غير أن','ومع ذلك','ولهذا ينبغي','فلنستعمل'],
+ ex:{intro:'غيّر العلم وجه الحياة في الطب والاتصال والصناعة، فما فضله؟ وكيف نحسن استعمال ثماره؟',
+  body:['يسهّل العلم حياة الإنسان لأنه يحلّ مشكلاته، بدليل اللقاحات التي حمت البشرية من أمراض فتاكة، وأجهزة الاتصال التي قرّبت المسافات.','غير أن التقدم بلا أخلاق قد يجلب الضرر، ولذلك ينبغي أن نستعمل التكنولوجيا في ما ينفع الناس ونتثبت مما نقرؤه على الإنترنت.'],
+  concl:'فالعلم نعمة تزداد قيمتها بالأخلاق، فلنتسلح بهما معًا.',
+  notes:['التفسير: «لأنه يحلّ مشكلاته».','الحجة: «بدليل اللقاحات…».','التوجيه: «ينبغي أن نستعمل…».']},
+ acts:[
+  {id:'s5a1',type:'order',t:'رتّب عناصر النص',q:'رتّب العرض:',i:['الفكرة: العلم يسهّل الحياة','حجة ومثال: الطب','حجة ومثال: الاتصال','استدراك: غير أن سوء الاستعمال خطر','توجيه: العلم مع الأخلاق'],why:'التفسير ثم الحجج ثم الاستدراك فالتوجيه.'},
+  {id:'s5a2',type:'classify',t:'تفسير أم حجة أم توجيه؟',q:'صنّف الجمل:',c:['تفسير','حجة','توجيه'],it:[
+   {t:'العلم معرفة منظّمة تقوم على الملاحظة والتجربة.',c:0},{t:'لولا اللقاحات لانتشرت أمراض فتاكة، وهذا يثبت فضل العلم على صحتنا.',c:1},{t:'ينبغي أن نوظّف التكنولوجيا في ما ينفع الناس.',c:2},
+   {t:'يدل اختراع الهاتف على أن العلم قرّب المسافات.',c:1},{t:'تعمل الآلة بتحويل الطاقة إلى حركة.',c:0},{t:'علينا أن نستعمل الإنترنت بوعي وحذر.',c:2}],why:'التفسير يشرح، والحجة تثبت بدليل، والتوجيه ينصح.'},
+  {id:'s5a3',type:'fill',t:'أكمل الروابط',q:'اختر الأنسب:',x:'{{ومع ذلك|لذلك|أولًا}} فإن التقدم العلمي بلا أخلاق قد يجلب الضرر، {{ولهذا|لكن|ثم}} ينبغي أن يقترن العلم بالقيم.',why:'«ومع ذلك» استدراك، و«ولهذا» نتيجة تقود إلى التوجيه.'},
+  {id:'s5a4',type:'mcq',t:'حجة وتوجيه',q:'أي الجمل تجمع بين الحجة والتوجيه؟',o:[['العلم مهم.','فكرة بلا حجة ولا توجيه.'],['لمّا ساعدت الأجهزة الحديثة الأطباء على إنقاذ المرضى، وجب أن نشجّع البحث العلمي وندعمه.',''],['اخترع الإنسان الهاتف.','معلومة فقط.']],a:1,why:'الجملة الصحيحة تقدّم دليلًا ثم تستخلص منه توجيهًا.'},
+  {id:'s5a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص عن العلم:',o:[['ظهر الهاتف سنة كذا ثم ظهر الحاسوب ثم ظهر الإنترنت…','تأريخ جافّ يدخل في العرض.'],['شهد القرن الحاضر قفزات علمية غيّرت وجه الحياة، من الطب إلى الاتصال إلى الصناعة. فما فضل العلم؟ وكيف نحسن استعمال ثماره؟',''],['العلم سيئ يجلب الشر.','موقف متطرف بلا تمهيد.']],a:1,why:'مقدمة تمهّد وتطرح إشكالية.'},
+  {id:'s5a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب النص؟',o:[['إذن لا ينبغي أن نتعلم العلم أبدًا.','موقف يناقض النص.'],['وبهذا انتهى الموضوع.','ختام بلا نتيجة.'],['وخلاصة القول إن العلم نعمة تزداد قيمتها حين تقترن بالأخلاق؛ فلنتسلح بالمعرفة ونستعمل التكنولوجيا في ما ينفع الناس.','']],a:2,why:'تلخّص وتوجّه.'}
+ ],
+ sit:{sup:'في عصر الإنترنت والذكاء الاصطناعي أصبح العلم محور حياتنا، لكن بعض الناس يخشون مخاطره.',ins:'اكتب نصًا تفسيريًا تبيّن فيه فضل العلم والتقدم التكنولوجي، مدعّمًا رأيك بالحجج، ثم وجّه زملاءك إلى حسن استعمالهما.',
+  plan:['فسّر فضل العلم في مجالين.','لكل مجال حجة ومثال.','أشر إلى المخاطر عند غياب الأخلاق.','وجّه إلى حسن الاستعمال.'],hi:'مهّد بالتحوّلات العلمية الكبرى ثم اطرح الإشكالية.',hb:'فقرة للفوائد بحجج وأمثلة، وفقرة للمخاطر والتوجيه.',hc:'اختم بدعوة إلى الجمع بين العلم والأخلاق.'},sig:['explain','argue','direct']},
+
+{id:6,t:'التلوث البيئي',term:'الفصل الثاني',ic:'🌱',pat:'التفسير يتخلله الوصف والسرد',task:'كتابة نص تفسيري يتخلله الوصف',
+ topics:'البيئة والتلوث ومكافحة التلوث والتوازن البيئي.',
+ desc:'النص التفسيري يشرح أسباب التلوث وآثاره، ويتخلله وصف لمشاهد ملوّثة وسرد لموقف أو مبادرة تعزز الفكرة.',
+ feat:['تفسير أسباب التلوث وآثاره.','وصف مشهد ملوّث بالحواس (اللون، الرائحة، الصوت).','سرد موقف أو مبادرة تطوعية.','اقتراح حلول.','ترابط الوصف والتفسير والسرد.'],
+ help:['الوصف','السرد'],
+ phr:['كانت المياه عكرة','تنبعث رائحة','وسبب ذلك أن','فاتفقنا على','فلنحافظ على','وهكذا'],
+ ex:{intro:'الهواء الصافي والماء العذب نعم أنعم الله بها علينا، غير أن الإنسان أفسد كثيرًا منها. فما أسباب التلوث؟ وكيف نحمي بيئتنا؟',
+  body:['كان الوادي قرب حيّنا عكر المياه، تطفو على سطحه بقع زيتية وأكياس سوداء، وتنبعث منه رائحة كريهة. وسبب ذلك أن المصانع والسكان يرمون فضلاتهم فيه.','فاتفقنا، أنا وزملائي، على تنظيفه، وخرجنا صباح السبت نجمع النفايات، وبعد ساعات عاد المكان أنظف مما كان.'],
+  concl:'فلنحافظ على بيئتنا، فهي أمانة بين أيدينا.',
+  notes:['الوصف: «عكر المياه… بقع زيتية… رائحة كريهة».','التفسير: «وسبب ذلك أن…».','السرد: «فاتفقنا… وخرجنا صباح السبت…».']},
+ acts:[
+  {id:'s6a1',type:'order',t:'رتّب عناصر النص',q:'رتّب فقرات النص:',i:['وصف مشهد ملوّث لشاطئ','تفسير السبب: رمي النفايات والفضلات','سرد موقف: مبادرة تنظيف الشاطئ','اقتراح حلول دائمة','خاتمة تدعو إلى المحافظة على البيئة'],why:'نصف المشهد، نفسّر سببه، نسرد مبادرة، ثم نقترح الحلول.'},
+  {id:'s6a2',type:'classify',t:'وصف أم تفسير أم سرد؟',q:'صنّف الجمل:',c:['وصف','تفسير','سرد'],it:[
+   {t:'كان الدخان الأسود يتصاعد من المداخن فيحجب زرقة السماء.',c:0},{t:'يحدث التلوث لأن المصانع تطلق غازات سامة في الجو.',c:1},{t:'خرجنا صباح السبت لتنظيف الشاطئ وجمعنا أكياسًا من النفايات.',c:2},
+   {t:'كانت مياه الوادي عكرة تعلوها بقع زيتية.',c:0},{t:'ينتج الاحتباس الحراري عن تراكم الغازات في الغلاف الجوي.',c:1},{t:'وبعد ساعات من العمل عاد الشاطئ إلى صفائه.',c:2}],why:'الوصف يصوّر، والتفسير يعلّل، والسرد يروي أحداثًا مرتبة.'},
+  {id:'s6a3',type:'fill',t:'أكمل الفقرة',q:'اختر الأنسب:',x:'{{كانت|كان|كنت}} المياه عكرة، {{ولذلك|بينما|أولًا}} هجرتها الأسماك. {{وبعد|وقبل|وبين}} ساعتين من العمل، عاد المكان نظيفًا.',why:'«كانت» تطابق «المياه» (مؤنث)، و«ولذلك» تفسّر النتيجة، و«وبعد» تسرد التسلسل الزمني.'},
+  {id:'s6a4',type:'mcq',t:'اختر الفقرة المتكاملة',q:'أي الفقرات تجمع الوصف بالتفسير؟',o:[['التلوث سيئ جدًا.','عبارة عامة.'],['كان النهر داكن اللون تفوح منه رائحة كريهة، وسبب ذلك أن المصانع تصبّ فضلاتها فيه دون معالجة.',''],['ذهبنا أمس إلى المدرسة ثم عدنا.','سرد خارج الموضوع.']],a:1,why:'الفقرة الجيدة تصوّر المشهد ثم تفسّر سببه.'},
+  {id:'s6a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص عن التلوث:',o:[['سأصف لكم الآن شاطئًا ملوثًا: الرمل رمادي والماء أسود…','تدخل في الوصف دون تمهيد.'],['التلوث ظاهرة طبيعية لا تستحق الاهتمام.','موقف غير مدعوم يناقض الموضوع.'],['الهواء الصافي والماء العذب والتربة الخصبة نعم أنعم الله بها علينا، غير أن الإنسان أفسد كثيرًا منها. فما أسباب التلوث؟ وكيف نحمي بيئتنا؟','']],a:2,why:'تمهيد فانتقال فإشكالية.'},
+  {id:'s6a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب النص؟',o:[['فلنحرص جميعًا على نظافة محيطنا وترشيد استهلاكنا، فالبيئة أمانة بين أيدينا نسلّمها للأجيال القادمة نقيّة.',''],['كان الشاطئ ملوثًا والماء أسود والرائحة كريهة.','وصف جديد لا يصلح خاتمة.'],['ولا ننسى أن الهجرة مشكلة أخرى.','موضوع جديد.']],a:0,why:'الخاتمة تدعو وتلخّص.'}
+ ],
+ sit:{sup:'لاحظت وأنت تتجول بجوار الوادي القريب من حيّك أكوامًا من النفايات ومياهًا عكرة ورائحة كريهة.',ins:'اكتب نصًا تفسيريًا تفسّر فيه أسباب هذا التلوث وآثاره، يتخلله وصف للمكان وسرد لمبادرة تطوعية لتنظيفه.',
+  plan:['صِف المكان بالحواس.','فسّر سبب التلوث وأثره.','اسرد مبادرة التنظيف بالتتابع.','اقترح حلًّا دائمًا.'],hi:'مهّد بنعم البيئة ثم اطرح الإشكالية.',hb:'اجمع بين الوصف والتفسير ثم السرد.',hc:'ادعُ إلى المحافظة على البيئة.'},sig:['explain','desc','narr']},
+
+{id:7,t:'الصناعات التقليدية',term:'الفصل الثالث',ic:'🏺',pat:'الوصف مع التفسير والسرد',task:'كتابة نص وصفي يتخلله التفسير والسرد',
+ topics:'الصناعات التقليدية والتراث والحرف.',
+ desc:'النص الوصفي يصف حرفة أو منتجًا تقليديًا (شكله، لونه، مادته)، ويتخلله تفسير لقيمته وسرد لمراحل صنعه.',
+ feat:['وصف الحرفة والأدوات والمادة.','وصف المنتج: الشكل واللون والزخرفة.','سرد مراحل الصنع بروابط ترتيب (أولًا، ثم، وأخيرًا).','تفسير القيمة وأسباب الاندثار.','أفعال مضارعة ونعوت دقيقة.'],
+ help:['التفسير','السرد'],
+ phr:['تُصنع من','يتميّز بـ','أولًا… ثم… وأخيرًا','تزيّنه زخارف','وذلك لأن','وهكذا تبقى'],
+ ex:{intro:'ما تزال الصناعات التقليدية تحفظ ذاكرة الأجداد. فكيف تُصنع آنية الفخار؟ وما قيمتها؟',
+  body:['آنية الفخار قطعة مستديرة ذات لون ترابي دافئ وزخارف هندسية بسيطة، تلمع بطلاء خفيف. تُصنع من الطين لأنه متوافر في البيئة المحلية.','يجمع الحرفي الطين ويصفّيه، ثم يعجنه ويشكّله على الدولاب، وبعد ذلك يتركه ليجف ويزخرفه، وأخيرًا يضعه في الفرن.'],
+  concl:'وهكذا تبقى هذه الحرفة كنزًا يستحق الحماية.',
+  notes:['الوصف: «مستديرة ذات لون ترابي دافئ».','التفسير: «لأنه متوافر في البيئة المحلية».','السرد: «يجمع… ثم يعجنه… وأخيرًا…».']},
+ acts:[
+  {id:'s7a1',type:'order',t:'رتّب مراحل الصنع',q:'رتّب مراحل صنع الآنية الفخارية:',i:['يجمع الحرفي الطين ويصفّيه من الحصى','يعجنه ويشكّله على الدولاب','يترك القطعة لتجف في الظل','يزخرفها بألوان ورسوم هندسية','يضعها في الفرن لتتصلب'],why:'ترتيب مراحل الصنع هو السرد الذي يتخلل الوصف.'},
+  {id:'s7a2',type:'classify',t:'وصف أم تفسير أم سرد؟',q:'صنّف الجمل:',c:['وصف','تفسير','سرد'],it:[
+   {t:'الآنية مستديرة ذات لون ترابي دافئ وعنق طويل.',c:0},{t:'تُصنع من الطين لأنه متوافر في بيئتنا.',c:1},{t:'يجمع الحرفي الطين ثم يعجنه ويشكّله على الدولاب.',c:2},
+   {t:'تزيّنها زخارف هندسية دقيقة.',c:0},{t:'اندثرت بعض الحرف بسبب انتشار الصناعات الحديثة الرخيصة.',c:1},{t:'وبعد ذلك يتركها لتجف ثم يضعها في الفرن.',c:2}],why:'الوصف يصوّر القطعة، والتفسير يعلّل، والسرد يرتّب المراحل.'},
+  {id:'s7a3',type:'fill',t:'أكمل بروابط الترتيب',q:'اختر الأنسب:',x:'{{أولًا|أخيرًا|لكن}} يجمع الحرفي الطين، {{ثم|لأن|حيث}} يعجنه ويشكّله، {{وبعد ذلك|ولذلك|وأولًا}} يتركه حتى يجف، {{وأخيرًا|وأولًا|ولكن}} يزيّنه بالزخارف.',why:'«أولًا ثم وبعد ذلك وأخيرًا» روابط ترتيب تناسب سرد المراحل.'},
+  {id:'s7a4',type:'mcq',t:'فسّر الاندثار',q:'اختر العبارة التي تفسّر سبب اندثار بعض الحرف:',o:[['الحرف جميلة جدًا.','وصف لا تفسير.'],['اندثرت بعض الحرف لأن الصناعات الحديثة أرخص وأسرع، ولأن الشباب لا يتعلمونها.',''],['صنع الحرفي إناءً أمس.','سرد لا تفسير.']],a:1,why:'التفسير يتضمن سببًا (لأن…).'},
+  {id:'s7a5',type:'mcq',t:'اختر المقدمة المناسبة',q:'مقدمة لنص عن حرفة الفخار:',o:[['الفخار يصنع من الطين.','جملة واحدة بلا تمهيد.'],['ما تزال الصناعات التقليدية تحمل بين أناملها ذاكرة الأجداد وروح المكان. فكيف تُصنع هذه القطع الجميلة؟ وما قيمتها؟',''],['اشترى أبي سيارة جديدة فركبنا فيها.','خارج الموضوع.']],a:1,why:'مقدمة تمهّد للتراث وتطرح السؤال.'},
+  {id:'s7a6',type:'mcq',t:'اختر الخاتمة المناسبة',q:'أي خاتمة تناسب النص؟',o:[['وبعد ذلك يُترك الإناء ليجف في الشمس.','يكمل مرحلة من العرض.'],['وهكذا تبقى الصناعات التقليدية كنزًا ثقافيًا يستحق الحماية، فلنُقبل على اقتنائها ونشجّع الحرفيين.',''],['وهذا هو مصنع السيارات الجديد.','موضوع جديد.']],a:1,why:'الخاتمة تستنتج القيمة وتدعو إلى حماية التراث.'}
+ ],
+ sit:{sup:'زرت معرضًا للصناعات التقليدية بمدينتك، فأعجبتك آنية فخارية صنعها حرفي أمامك.',ins:'اكتب نصًا وصفيًا تصف فيه هذه الآنية وتفسّر قيمتها، متخللًا نصك بسرد مراحل صنعها.',
+  plan:['صِف الآنية: الشكل واللون والزخرفة.','فسّر قيمتها ولماذا تُصنع من هذه المادة.','اسرد مراحل الصنع بروابط الترتيب.','اختم بدعوة إلى حماية الحرفة.'],hi:'مهّد بأهمية التراث واطرح السؤال.',hb:'وصف أولًا، ثم تفسير، ثم سرد مراحل الصنع.',hc:'اختم بقيمة الحرفة.'},sig:['desc','steps','explain']},
+
+{id:8,t:'الهجرة الداخلية والخارجية',term:'الفصل الثالث',ic:'🧳',pat:'الحوار الصحفي الذي يغلب عليه التفسير',task:'كتابة حوار صحفي يغلب عليه التفسير',
+ topics:'الهجرة وأسبابها ونتائجها، هجرة الأدمغة، الهجرة غير الشرعية.',
+ desc:'الحوار الصحفي لقاء بين صحفي ومختص: يسأل الصحفي أسئلة مرتبة، ويجيب الضيف بأجوبة تفسيرية مفصّلة.',
+ feat:['تقديم قصير للضيف والموضوع.','أسئلة مرتبة (ما؟ لماذا؟ ما الآثار؟ ما الحل؟).','أجوبة تفسيرية مفصلة ومعلَّلة.','تسمية المتحدث في بداية كل سطر ثم نقطتان، وعلامة الاستفهام للأسئلة.','عبارة شكر في الختام.'],
+ help:['التفسير (يغلب)'],
+ phr:['ما المقصود بـ؟','لماذا؟','وما آثار ذلك؟','ما الحلول التي تقترحونها؟','شكرًا جزيلًا على','وذلك لأن'],
+ ex:{intro:'الصحفي: السلام عليكم مستمعينا الكرام. ضيفنا اليوم الدكتور كريم، أستاذ جامعي مختص في قضايا الهجرة. مرحبًا بك.',
+  body:['الصحفي: ما المقصود بهجرة الأدمغة يا دكتور؟','الدكتور: هي مغادرة أصحاب الكفاءات العلمية بلدهم للعمل في الخارج، وذلك بسبب ضعف الأجور وقلة فرص البحث.','الصحفي: وما آثار ذلك على الوطن؟','الدكتور: تخسر البلاد خبراتها التي تكوّنت بجهد كبير، ولذلك يتباطأ تقدمها.'],
+  concl:'الصحفي: شكرًا جزيلًا دكتور على هذه التوضيحات. إلى لقاء آخر.',
+  notes:['كل سطر يبدأ باسم المتحدث ثم النقطتين.','الأسئلة تنتهي بعلامة الاستفهام وترتَّب منطقيًا.','أجوبة الضيف تفسيرية: «وذلك بسبب…» و«ولذلك…».']},
+ acts:[
+  {id:'s8a1',type:'order',t:'رتّب أسئلة الحوار',q:'رتّب أسئلة الصحفي ترتيبًا منطقيًا:',i:['الصحفي: ما المقصود بهجرة الأدمغة؟','الصحفي: وما الأسباب التي تدفع الكفاءات إلى المغادرة؟','الصحفي: وما آثار ذلك على الوطن؟','الصحفي: وما الحلول التي تقترحونها لاستبقائها؟'],why:'ما هي؟ ← لماذا؟ ← ما النتائج؟ ← ما الحل؟'},
+  {id:'s8a2',type:'classify',t:'أجزاء الحوار الصحفي',q:'صنّف كل سطر:',c:['تقديم الحوار','سؤال الصحفي','جواب الضيف','شكر وختام'],it:[
+   {t:'ضيفنا اليوم أستاذ مختص في قضايا الهجرة، مرحبًا به.',c:0},{t:'الصحفي: لماذا يفضّل بعض الشباب الهجرة؟',c:1},{t:'الدكتور: يعود ذلك إلى البطالة وضعف الأجور، ولذلك يبحثون عن فرص أفضل.',c:2},
+   {t:'شكرًا جزيلًا لك على هذه التوضيحات القيّمة.',c:3},{t:'الصحفي: وما نتائج هذه الظاهرة؟',c:1},{t:'الدكتور: تخسر البلاد طاقاتها الشابة، وهذا يبطئ تنميتها.',c:2}],why:'الحوار الصحفي يتكون من تقديم، فأسئلة وأجوبة، فشكر.'},
+  {id:'s8a3',type:'fill',t:'أكمل الحوار',q:'اختر الأنسب:',x:'تقديم: ضيفنا اليوم الدكتور كريم، أستاذ جامعي.\n{{الصحفي|الضيف}}: ما أسباب هجرة الكفاءات{{؟|.|:}}\nالدكتور: {{تعود|تعودون}} أساسًا إلى ضعف الأجور.',why:'السؤال يصدر عن الصحفي وينتهي بعلامة استفهام.'},
+  {id:'s8a4',type:'mcq',t:'جودة السؤال',q:'أي سؤال يسمح بجواب تفسيري مفصّل؟',o:[['هل هاجرت؟','سؤال مغلق جوابه نعم أو لا.'],['لماذا يفضّل بعض الشباب الهجرة؟ وما آثار ذلك؟',''],['هل تحب الهجرة؟','سؤال مغلق.']],a:1,why:'الحوار التفسيري يحتاج أسئلة مفتوحة (لماذا؟ كيف؟ ما؟).'},
+  {id:'s8a5',type:'mcq',t:'اختر التقديم المناسب',q:'أي تقديم يناسب الحوار الصحفي؟',o:[['الصحفي: لماذا تهاجر؟ الضيف: لأنني أريد.','بلا تقديم ولا تفسير.'],['السلام عليكم مستمعينا الكرام. ضيفنا اليوم الدكتور كريم، أستاذ جامعي مختص في قضايا الهجرة، نستضيفه لنفهم معه ظاهرة هجرة الأدمغة. أهلًا بك دكتور.',''],['هجرة الأدمغة سيئة جدًا ويجب إيقافها.','حكم لا تقديم.']],a:1,why:'التقديم يعرّف بالضيف والموضوع ويرحّب.'},
+  {id:'s8a6',type:'mcq',t:'اختر خاتمة الحوار',q:'أي ختام يناسب الحوار؟',o:[['الضيف: لا أدري.','ختام ضعيف.'],['الصحفي: شكرًا جزيلًا دكتور على هذه التوضيحات القيّمة. ومستمعينا الكرام، إلى لقاء آخر.',''],['الصحفي: هل لديك أولاد؟','سؤال خارج الموضوع.']],a:1,why:'الخاتمة تشكر الضيف وتودّع المستمعين.'}
+ ],
+ sit:{sup:'تزايد عدد الشباب الجامعيين الذين يغادرون الوطن بحثًا عن ظروف أفضل، فدعا مدير الجريدة المدرسية إلى حوار مع أستاذ مختص.',ins:'اكتب حوارًا صحفيًا بين صحفي وأستاذ مختص حول أسباب هجرة الأدمغة ونتائجها، يغلب عليه التفسير.',
+  plan:['قدّم الضيف والموضوع.','سؤال عن المفهوم.','سؤال عن الأسباب.','سؤال عن الآثار ثم عن الحلول.'],hi:'قدّم الضيف والموضوع في أسطر قليلة، مبتدئًا بـ «الصحفي:».',hb:'اكتب كل سؤال وجواب في سطر مستقل، وابدأ كل سطر باسم المتحدث.',hc:'اشكر الضيف واختم الحلقة.'},sig:['interview']}
+];
+
+/* وضعيات شاملة تحاكي اختبار شهادة التعليم المتوسط */
+const EXAMS=[
+{id:'E1',t:'وضعية شاملة 1: الإنترنت والشباب',pat:'تفسيري حجاجي توجيهي',sup:'أصبح الإنترنت رفيق الشباب في الدراسة والترفيه والتواصل، فمنهم من يستثمره في التعلّم والبحث، ومنهم من يضيّع وقته وصحته أمام الشاشات ويقع في فخّ الأخبار الزائفة.',ins:'اكتب نصًا تفسيريًا حجاجيًا تبيّن فيه فوائد الإنترنت ومخاطره على الشباب، مدعّمًا رأيك بالحجج والأمثلة، ثم وجّه زملاءك إلى حسن استعماله.',
+ plan:['المحور 1: فوائد الإنترنت (حجة ومثال).','المحور 2: مخاطره (حجة ومثال).','التوجيه: نصائح لحسن الاستعمال.','استعمل روابط متنوعة.'],hi:'مهّد بحضور الإنترنت في حياة الشباب واطرح إشكالية.',hb:'فقرة للفوائد، فقرة للمخاطر، فقرة للتوجيه.',hc:'لخّص ووجّه.',sig:['explain','argue','direct']},
+{id:'E2',t:'وضعية شاملة 2: الهجرة غير الشرعية',pat:'تفسيري توجيهي',sup:'في كل سنة تُعلن الأخبار عن شباب يركبون قوارب الموت بحثًا عن حياة أفضل خارج الوطن، فتحزن لذلك الأسر وتتألم المجتمعات.',ins:'اكتب نصًا تفسيريًا توجيهيًا تبيّن فيه أسباب هذه الظاهرة ونتائجها، ثم تنصح الشباب بالبدائل المناسبة.',
+ plan:['الأسباب: البطالة، الوهم بحياة أفضل…','النتائج: الغرق، فقدان الأسرة…','البدائل: التكوين، المشاريع الصغيرة…','النصيحة والدعوة.'],hi:'مهّد بخطورة الظاهرة واطرح الإشكالية.',hb:'فقرة للأسباب، فقرة للنتائج، فقرة للنصح.',hc:'اختم بدعوة الشباب إلى بناء مستقبلهم في وطنهم.',sig:['explain','direct']},
+{id:'E3',t:'وضعية شاملة 3: حديقة الحي',pat:'تفسيري يتخلله وصف وسرد وتوجيه',sup:'كانت حديقة حيّكم مكانًا جميلًا تلعب فيه وتلتقي بأصدقائك، ثم أهملها الناس ورُميت فيها النفايات، فبادر شباب الحي إلى تنظيفها وإعادة زرعها.',ins:'اكتب نصًا تفسيريًا تبيّن فيه أسباب تدهور الحدائق العمومية وآثاره على السكان، يتخلله وصف للحديقة قبل الإهمال وبعده وسرد لمبادرة التنظيف، ثم وجّه القراء إلى المحافظة على الأماكن العامة.',
+ plan:['صِف الحديقة قبل الإهمال وبعده.','فسّر أسباب التدهور وآثاره.','اسرد مبادرة الشباب بالتتابع.','وجّه إلى المحافظة على الأماكن العامة.'],hi:'مهّد بأهمية الفضاءات العامة واطرح السؤال.',hb:'وصف فتفسير فسرد، ثم توجيه.',hc:'لخّص وادعُ إلى المحافظة.',sig:['explain','desc','narr','direct']}
+];
+
+/* =====================  بنك العبارات والروابط  ===================== */
+const BANK=[
+{c:'عبارات افتتاحية للمقدمة',w:'اختر ما يناسب موضوعك؛ فليست كل عبارة صالحة لكل موضوع.',items:[
+ ['يُعدّ … من أهم القضايا التي تشغل المجتمع','يُعدّ التلوث من أهم القضايا التي تشغل المجتمع اليوم.'],
+ ['لا يخفى على أحد أن …','لا يخفى على أحد أن الإنترنت غيّر طريقة عيشنا.'],
+ ['في عالمنا المعاصر …','في عالمنا المعاصر أصبح العلم أساس التقدم.'],
+ ['خلق الله الإنسان …','خلق الله الإنسان اجتماعيًا بطبعه يحتاج إلى غيره.'],
+ ['تتعدد الآراء حول …','تتعدد الآراء حول أسباب الهجرة غير الشرعية.'],
+ ['ذات يوم …','ذات يوم ربيعي خرجتُ مع صديقي إلى الحديقة. (للسرد فقط)']]},
+{c:'عبارات الانتقال بين الأفكار',w:'الانتقال الجيد يشعر القارئ بأن النص سلسلة واحدة.',items:[
+ ['ومن هنا …','ومن هنا برزت أهمية القراءة في حياتنا.'],
+ ['وعليه …','وعليه وجب أن نعيد النظر في عاداتنا.'],
+ ['ولا يقتصر الأمر على ذلك، بل …','ولا يقتصر أثر التلوث على الهواء، بل يمتد إلى الماء.'],
+ ['وبعد أن … ننتقل إلى …','وبعد أن عرفنا الأسباب ننتقل إلى الحلول.'],
+ ['أما … فإن …','أما الأخبار الزائفة فإن خطرها أكبر.'],
+ ['ومن جهة أخرى …','ومن جهة أخرى، قد يضرّ الإعلام إذا أسيء استعماله.']]},
+{c:'روابط التفسير والتعليل',w:'لا تكثر من «لأن»؛ نوّع بين الروابط.',items:[
+ ['لأنّ','يسهم الإعلام في التوعية لأنه يصل إلى الجميع.'],
+ ['إذ','العلم ضروري إذ لا تقدم بدونه.'],
+ ['ذلك أنّ','نحتاج إلى التضامن، ذلك أن الشدائد تعمّ الجميع.'],
+ ['بسبب','تلوّث النهر بسبب مياه المصانع.'],
+ ['نتيجةً لـ','نتيجةً للجفاف قلّت المحاصيل.'],
+ ['يعود ذلك إلى','يعود ذلك إلى غياب الوعي البيئي.']]},
+{c:'روابط الحجاج والاستدراك',w:'الاستدراك ينقل إلى فكرة مقابلة، فاستعمله حين يلزم.',items:[
+ ['غير أنّ','العلم مفيد، غير أنه يحتاج إلى أخلاق.'],
+ ['لكنّ','الإنترنت واسع، لكنه مليء بالأخبار الزائفة.'],
+ ['بدليل أنّ','العلم يسهّل الحياة، بدليل أن اللقاحات أنقذت الملايين.'],
+ ['فمثلًا','فمثلًا، تُبثّ حملات التلقيح عبر الإذاعة.'],
+ ['ومما يؤكد ذلك','ومما يؤكد ذلك ارتفاع عدد المتطوعين بعد الزلزال.'],
+ ['ومع ذلك','الحرفة متعبة، ومع ذلك يحبها الحرفيون.']]},
+{c:'روابط الترتيب والتسلسل',w:'تناسب سرد الأحداث ومراحل الصنع وتعداد الأفكار.',items:[
+ ['أولًا','أولًا، يجمع الحرفي الطين.'],['ثانيًا','ثانيًا، يعجنه ويشكّله.'],['ثم','تُغسل الأواني ثم تُجفّف.'],['بعد ذلك','بعد ذلك تُزخرف بالألوان.'],['وأخيرًا','وأخيرًا توضع في الفرن.'],['في البداية','في البداية كانت الحديقة جميلة.']]},
+{c:'روابط الوصف',w:'الوصف يحتاج نعوتًا دقيقة لا مجرد كلمة «جميل».',items:[
+ ['يتميّز بـ','يتميّز هذا البلد بسهوله الخضراء.'],['يبدو','يبدو الوادي حزينًا في الخريف.'],['تكسوه','تكسوه الأشجار الكثيفة.'],['يمتدّ','يمتدّ الطريق بين الجبال.'],['تتوسّطه','تتوسّط الساحة نافورة قديمة.'],['كأنّه','يلمع الإناء كأنه مرآة.']]},
+{c:'عبارات السرد والحوار',w:'علامتا الحوار « » تأتيان بعد النقطتين.',items:[
+ ['ذات صباح','ذات صباح بارد خرجتُ إلى المدرسة.'],['وفجأة','وفجأة سمعتُ صرخة.'],['وفي الحال','وفي الحال أسرع الجيران.'],['قال','قال الجد: «تعال يا بني».'],['أجاب','أجاب الولد: «شكرًا لك».'],['تساءل','تساءلت الأم: «أين ذهب؟»']]},
+{c:'عبارات التوجيه والنصح',w:'اجعل النصيحة لطيفة ومعلَّلة.',items:[
+ ['ينبغي أن','ينبغي أن نحافظ على نظافة الحي.'],['علينا أن','علينا أن نتحقق من الأخبار.'],['لا تتردد في','لا تتردد في مساعدة جارك.'],['أنصحك بـ','أنصحك بالقراءة كل يوم.'],['فلنحرص على','فلنحرص على ترشيد استهلاك الماء.'],['يستحسن','يستحسن أن نستعمل الإنترنت لساعات محدودة.']]},
+{c:'عبارات الخاتمة والاستنتاج',w:'الخاتمة لا تكرر العرض ولا تفتح فكرة جديدة.',items:[
+ ['وخلاصة القول','وخلاصة القول إن العلم نعمة بالأخلاق.'],['وفي الختام','وفي الختام ندعو إلى حماية البيئة.'],['نستنتج أن','نستنتج أن التضامن يقوّي المجتمع.'],['ومجمل القول','ومجمل القول إن الإعلام سلاح ذو حدين.'],['لذلك ندعو إلى','لذلك ندعو إلى استعمال التكنولوجيا بوعي.'],['وهكذا','وهكذا تبقى الحرف كنزًا يستحق الحماية.']]}
+];
+
+/* =====================  معايير التقويم الذاتي  ===================== */
+const CRIT=[
+{k:'c1',t:'احترام الموضوع والتعليمة',q:'هل عالجتُ كل ما طلبته التعليمة دون خروج عن الموضوع؟',go:'understand'},
+{k:'c2',t:'ملاءمة النمط المطلوب',q:'هل ظهرت في نصي خصائص النمط المطلوب (سرد/حوار/وصف/تفسير/حجاج/توجيه)؟',go:'plan'},
+{k:'c3',t:'جودة المقدمة',q:'هل تمهّد مقدمتي للموضوع وتنتقل تدريجيًا إلى الفكرة الأساسية؟',go:'intro'},
+{k:'c4',t:'ترابط الأفكار وتنظيم العرض',q:'هل لكل فقرة فكرة واحدة مدعّمة بشرح أو مثال، وهل الترتيب منطقي؟',go:'body'},
+{k:'c5',t:'ملاءمة الخاتمة',q:'هل تلخّص خاتمتي ما سبق وتقدّم نتيجة أو نصيحة دون فكرة جديدة؟',go:'concl'},
+{k:'c6',t:'توظيف الروابط اللغوية',q:'هل استعملتُ روابط متنوعة ومناسبة للمعنى؟',go:'bank'},
+{k:'c7',t:'سلامة اللغة والتراكيب',q:'هل راجعتُ الإملاء (التاء المربوطة، الهمزات) والنحو (الإعراب، المطابقة)؟',go:'review'},
+{k:'c8',t:'احترام علامات الوقف',q:'هل وضعتُ النقطة والفاصلة والاستفهام وعلامتي الحوار في مواضعها؟',go:'review'},
+{k:'c9',t:'وضوح الخط وتسلسل الأفكار',q:'هل نصي مقروء ومقسَّم إلى فقرات واضحة، لكل فقرة سطر جديد؟',go:'review'}
+];
+
+/* =====================  المحرك  ===================== */
+const KEY='ws_kitaba_v1';
+let S={};
+function loadS(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}S.done=S.done||{};S.ans=S.ans||{};S.w=S.w||{};}
+function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+loadS();
+const main=document.getElementById('main'),side=document.getElementById('side');
+function h(tag,props,...kids){
+  if(props!=null&&(typeof props!=='object'||props.nodeType||Array.isArray(props))){kids.unshift(props);props=null}
+  const m=tag.split('.');const e=document.createElement(m[0]||'div');
+  if(m.length>1)e.className=m.slice(1).join(' ');
+  if(props){for(const k in props){const v=props[k];
+    if(k==='class')e.className+=(e.className?' ':'')+v;
+    else if(k==='html')e.innerHTML=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}}
+  kids.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});
+  return e;
+}
+/* ---------- أدوات النص ---------- */
+const norm=s=>(s||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const words=s=>(s||'').trim().split(/\s+/).filter(w=>/[؀-ۿA-Za-z0-9]/.test(w)).length;
+const sentences=t=>(t||'').split(/[.!؟?\n]+/).filter(s=>s.trim().length>2).length;
+function pad(t){return ' '+norm(t).replace(/[،؛؟]/g,' ').replace(/[^؀-ۿ\s]/g,' ').replace(/\s+/g,' ')+' '}
+function occ(t,list){const p=pad(t);let n=0;for(const w of list){const x=norm(w);for(const pre of ['','و','ف'])n+=p.split(' '+pre+x+' ').length-1}return n}
+function distinct(t,list){const p=pad(t);let n=0;for(const w of list){const x=norm(w);if(['','و','ف'].some(pre=>p.includes(' '+pre+x+' ')))n++}return n}
+const CONN=['لأن','لأنه','لأنها','لذلك','لهذا','لذا','إضافة إلى ذلك','بالإضافة إلى ذلك','فضلا عن','علاوة على ذلك','من جهة أخرى','غير أن','غير أنه','لكن','لكنه','نتيجة لذلك','وبالتالي','ومن ثم','أولا','ثانيا','ثالثا','ثم','بعد ذلك','أخيرا','كما أن','حيث','بينما','أما','إذ','في المقابل','فمثلا','مثلا','وخلاصة القول','في الختام','إذن','بدليل','ومع ذلك','بسبب'];
+const connFound=t=>distinct(t,CONN);
+const LEX={
+ narr:['ذات يوم','ذات صباح','ذات مساء','فجأة','بعد قليل','في الحال','في النهاية','أخيرا','ثم','بعدها','عندما','حينما','في الصباح','في المساء','وما هي إلا'],
+ desc:['كان','كانت','بدا','بدت','يبدو','تبدو','ذو','ذات','ذا','يتميز','تتميز','تكسو','تكسوه','يمتد','تمتد','تتوسط','يتوسط','ملون','ملونة','جميل','جميلة','واسع','واسعة','ضيق','قديم','قديمة','نظيف','نظيفة','عكر','عكرة','صاف','صافية','كريهة','أسود','أبيض','أخضر','أزرق','أحمر','ضخم','صغير','كبير','طويل','قصير','لامع','كأنه','كأنها','دافئ','خشبية','مستديرة'],
+ explain:['لأن','لأنه','لأنها','بسبب','إذ','ذلك أن','نتيجة','يعود','لذلك','لهذا','ومن ثم','وبالتالي','يعني','يتمثل','تتمثل','يرجع','ترجع','أي أن'],
+ argue:['فمثلا','مثلا','مثال','ومثال ذلك','على سبيل المثال','غير أن','لكن','بدليل','دليل ذلك','يدل على','يثبت','قال تعالى','تشير','كما أن','ومما يؤكد'],
+ direct:['ينبغي','يجب','علينا','عليك','عليكم','فلنحرص','لنحرص','أنصح','أنصحكم','ندعو','لا تتردد','لا تهمل','حبذا','يستحسن','من الضروري','لا بد','فلنجعل','لنجعل','فلنكن','لنكن'],
+ steps:['أولا','ثانيا','ثالثا','ثم','بعد ذلك','بعدها','أخيرا','في البداية']
+};
+const SIG={
+ dialogue:['يتضمن حوارًا بين الشخصيات (نقطتان وعلامتا « »)',t=>(t.match(/[:：]/g)||[]).length>=2||/[«“"]/.test(t)],
+ narr:['يسرد أحداثًا مرتبة بروابط زمنية',t=>occ(t,LEX.narr)>=2],
+ desc:['يتضمن وصفًا (نعوت وألوان وأشكال وأفعال وصفية)',t=>occ(t,LEX.desc)>=3],
+ explain:['يفسّر ويعلّل (لأن، بسبب، لذلك…)',t=>occ(t,LEX.explain)>=2],
+ argue:['يدعم أفكاره بحجج وأمثلة (فمثلًا، بدليل، غير أن…)',t=>occ(t,LEX.argue)>=2],
+ direct:['يوجّه القارئ (ينبغي، علينا، أنصح…)',t=>occ(t,LEX.direct)>=1],
+ steps:['يرتّب المراحل (أولًا، ثم، بعد ذلك، أخيرًا)',t=>occ(t,LEX.steps)>=3],
+ interview:['حوار صحفي: تسمية المتحدثين وأسئلة متعددة',t=>{const lab=t.split('\n').filter(l=>/^\s*(الصحفي|الصحفية|الضيف|الدكتور|الدكتورة|الأستاذ|الأستاذة|س|ج)\s*[:：\-]/.test(l)).length;return lab>=4&&(t.match(/[؟?]/g)||[]).length>=2}]
+};
+function evalCheck(sp,t){
+  if(sp.w!=null)return words(t)>=sp.w;
+  if(sp.max!=null)return words(t)<=sp.max;
+  if(sp.c!=null)return connFound(t)>=sp.c;
+  if(sp.re){const r=new RegExp(sp.re);return r.test(t)||r.test(norm(t))}
+  if(sp.lines!=null)return t.split('\n').filter(l=>l.trim()).length>=sp.lines;
+  if(sp.any)return occ(t,sp.any)>=(sp.n||1);
+  if(sp.s!=null)return sentences(t)>=sp.s;
+  return false;
+}
+/* ---------- حالة عامة ---------- */
+function hash(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function perm(n,seed){const r=rng(hash(String(seed))),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let curBubble=null;
+function say(t){if(curBubble)curBubble.textContent=t}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(content,acts){const m=document.getElementById('modal');m.innerHTML='';const b=h('div.box',content,h('div',{style:'margin-top:10px;text-align:left'},(acts||[]).map(a=>h('button.btn'+(a.pri?'.pri':''),{onclick:()=>{m.hidden=true;a.f&&a.f()}},a.t)),h('button.btn.ghost',{onclick:()=>m.hidden=true},'إغلاق')));m.append(b);m.hidden=false;m.onclick=e=>{if(e.target===m)m.hidden=true}}
+function confirmBox(msg,yes){modal(h('p',msg),[{t:'نعم، تابع',pri:1,f:yes}])}
+const MASCOT=`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#0001"/><rect x="26" y="40" width="68" height="64" rx="30" fill="#ffd98a" stroke="#c8902a" stroke-width="3"/><path d="M28 42 L60 12 L92 42 Z" fill="#155e63"/><rect x="24" y="38" width="72" height="8" rx="4" fill="#0e4a4f"/><circle cx="60" cy="12" r="5" fill="#d99a1e"/><circle cx="46" cy="68" r="8" fill="#fff" stroke="#23323a" stroke-width="2"/><circle cx="74" cy="68" r="8" fill="#fff" stroke="#23323a" stroke-width="2"/><circle cx="47" cy="69" r="3.5" fill="#23323a"/><circle cx="75" cy="69" r="3.5" fill="#23323a"/><path d="M46 86 Q60 98 74 86" fill="none" stroke="#23323a" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="80" r="5" fill="#f2a98f" opacity=".7"/><circle cx="84" cy="80" r="5" fill="#f2a98f" opacity=".7"/><rect x="92" y="62" width="9" height="36" rx="3" fill="#d94c3b" transform="rotate(18 96 80)"/><path d="M90 99 l6 11 l5 -13z" fill="#fbe3c3" transform="rotate(18 96 80)"/></svg>`;
+function mascot(txt){const b=h('div.bubble',txt);curBubble=b;return h('div.mascot',{html:MASCOT},b)}
+/* ---------- أنواع الأنشطة ---------- */
+const TYPES={};
+TYPES.mcq=(a,box,saved)=>{
+  let sel=typeof saved==='number'?saved:-1;const opts=a.o.map(o=>typeof o==='string'?[o,'']:o);
+  const els=opts.map((o,i)=>h('button.opt',{type:'button',onclick:()=>{sel=i;paint()}},h('span.mk'),h('span',o[0])));
+  function paint(){els.forEach((b,i)=>{b.classList.toggle('sel',i===sel);b.classList.remove('ok','bad','miss')})}
+  box.append(h('div.opts',els));paint();
+  return{get:()=>sel,set:v=>{sel=v;paint()},
+   check(){if(sel<0)return{none:true,msg:'اختر إجابة أولًا.'};const ok=sel===a.a;paint();els[sel].classList.add(ok?'ok':'bad');return{ok,msg:ok?'':(opts[sel][1]||'')}},
+   solve(){sel=a.a;paint();els[a.a].classList.add('ok')},reset(){sel=-1;paint()}};
+};
+TYPES.multi=(a,box,saved)=>{
+  let sel=new Set(Array.isArray(saved)?saved:[]);
+  const els=a.o.map((o,i)=>h('button.opt.multi',{type:'button',onclick:()=>{sel.has(i)?sel.delete(i):sel.add(i);paint()}},h('span.mk'),h('span',o[0])));
+  function paint(){els.forEach((b,i)=>{b.classList.toggle('sel',sel.has(i));b.classList.remove('ok','bad','miss')})}
+  box.append(h('div.opts',els));paint();
+  return{get:()=>[...sel],set:v=>{sel=new Set(v);paint()},
+   check(){if(!sel.size)return{none:true,msg:'اختر إجابة واحدة على الأقل.'};paint();let ok=true,msg=[];
+    a.o.forEach((o,i)=>{const s=sel.has(i);if(s&&o[1])els[i].classList.add('ok');else if(s&&!o[1]){els[i].classList.add('bad');ok=false;if(o[2])msg.push('«'+o[0]+'»: '+o[2])}else if(!s&&o[1]){els[i].classList.add('miss');ok=false;msg.push('نسيتَ أحد العناصر الصحيحة (الإطار المتقطع).')}});
+    return{ok,msg:[...new Set(msg)].join('<br>')}},
+   solve(){sel=new Set(a.o.map((o,i)=>o[1]?i:-1).filter(i=>i>=0));paint();sel.forEach(i=>els[i].classList.add('ok'))},reset(){sel=new Set();paint()}};
+};
+TYPES.tf=(a,box,saved)=>{
+  const st=Array.isArray(saved)&&saved.length===a.s.length?saved.slice():a.s.map(()=>-1);
+  const rows=a.s.map((s,i)=>{const bt=h('button.tfb',{type:'button',onclick:()=>{st[i]=1;paint()}},'صحيح'),bf=h('button.tfb',{type:'button',onclick:()=>{st[i]=0;paint()}},'خطأ');const r=h('div.tfr',h('div.t',s.t),bt,bf);r._b=[bf,bt];return r});
+  function paint(){rows.forEach((r,i)=>{r._b[0].classList.toggle('sel',st[i]===0);r._b[1].classList.toggle('sel',st[i]===1);r.classList.remove('ok','bad')})}
+  box.append(...rows);paint();
+  return{get:()=>st.slice(),set:v=>{v.forEach((x,i)=>st[i]=x);paint()},
+   check(){if(st.some(x=>x<0))return{none:true,msg:'أجب عن جميع العبارات.'};let ok=true,msg=[];rows.forEach((r,i)=>{const c=(st[i]===1)===a.s[i].a;r.classList.add(c?'ok':'bad');if(!c){ok=false;msg.push('«'+a.s[i].t+'» — '+a.s[i].w)}});return{ok,msg:msg.join('<br>')}},
+   solve(){a.s.forEach((s,i)=>st[i]=s.a?1:0);paint();rows.forEach(r=>r.classList.add('ok'))},reset(){st.fill(-1);paint()}};
+};
+TYPES.order=(a,box,saved)=>{
+  const n=a.i.length;let ord=Array.isArray(saved)&&saved.length===n?saved.slice():perm(n,a.id);let marks=null,dragPos=-1;
+  const list=h('ol.ord');box.append(h('div.hint-s','اسحب العناصر لإعادة ترتيبها، أو استعمل الأسهم ▲ ▼ على الهاتف.'),list);
+  function mv(p,d){const q=p+d;if(q<0||q>=n)return;[ord[p],ord[q]]=[ord[q],ord[p]];marks=null;paint()}
+  function paint(){list.innerHTML='';ord.forEach((idx,pos)=>{
+    const li=h('li.oi',{draggable:'true'},h('span.grip','⋮⋮'),h('span.tx',a.i[idx]),h('span',h('button.mb',{type:'button',title:'أعلى',onclick:()=>mv(pos,-1)},'▲'),h('button.mb',{type:'button',title:'أسفل',onclick:()=>mv(pos,1)},'▼')));
+    if(marks)li.classList.add(marks[pos]?'ok':'bad');
+    li.addEventListener('dragstart',e=>{dragPos=pos;li.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(pos))}catch(x){}});
+    li.addEventListener('dragend',()=>li.classList.remove('drag'));
+    li.addEventListener('dragover',e=>{e.preventDefault();li.classList.add('over')});
+    li.addEventListener('dragleave',()=>li.classList.remove('over'));
+    li.addEventListener('drop',e=>{e.preventDefault();if(dragPos<0||dragPos===pos)return;const x=ord.splice(dragPos,1)[0];ord.splice(pos,0,x);dragPos=-1;marks=null;paint()});
+    list.append(li)})}
+  paint();
+  return{get:()=>ord.slice(),set:v=>{ord=v.slice();marks=null;paint()},
+   check(){marks=ord.map((idx,pos)=>idx===pos);paint();const ok=marks.every(Boolean);return{ok,msg:ok?'':'العناصر الحمراء ليست في موضعها الصحيح.'}},
+   solve(){ord=[...Array(n).keys()];marks=ord.map(()=>true);paint()},reset(){ord=perm(n,a.id);marks=null;paint()}};
+};
+TYPES.classify=(a,box,saved)=>{
+  const n=a.it.length;let pl=Array.isArray(saved)&&saved.length===n?saved.slice():a.it.map(()=>-1),selI=-1,marks=null;
+  const order=perm(n,a.id);const pool=h('div.pool');
+  const cats=a.c.map((c,ci)=>{const body=h('div.cat-b');const el=h('div.cat',{},h('div.cat-t',c),body);el._b=body;
+    el.addEventListener('click',()=>{if(selI>=0){pl[selI]=ci;selI=-1;marks=null;paint()}});
+    el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));
+    el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');let i=-1;try{i=parseInt(e.dataTransfer.getData('text/plain'))}catch(x){}if(i>=0&&i<n){pl[i]=ci;selI=-1;marks=null;paint()}});return el});
+  pool.addEventListener('click',()=>{if(selI>=0&&pl[selI]>=0){pl[selI]=-1;selI=-1;marks=null;paint()}});
+  pool.addEventListener('dragover',e=>e.preventDefault());
+  pool.addEventListener('drop',e=>{e.preventDefault();let i=-1;try{i=parseInt(e.dataTransfer.getData('text/plain'))}catch(x){}if(i>=0&&i<n){pl[i]=-1;marks=null;paint()}});
+  box.append(h('div.hint-s','اضغط على الجملة ثم على الخانة المناسبة، أو اسحبها إليها.'),pool,h('div.cats',cats));
+  function chip(i){const c=h('span.chip',{draggable:'true',onclick:ev=>{ev.stopPropagation();selI=selI===i?-1:i;paint()}},a.it[i].t);
+    if(selI===i)c.classList.add('sel');if(marks&&pl[i]>=0)c.classList.add(marks[i]?'ok':'bad');
+    c.addEventListener('dragstart',e=>{try{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'}catch(x){}});return c}
+  function paint(){pool.innerHTML='';cats.forEach(c=>c._b.innerHTML='');order.forEach(i=>(pl[i]<0?pool:cats[pl[i]]._b).append(chip(i)))}
+  paint();
+  return{get:()=>pl.slice(),set:v=>{pl=v.slice();marks=null;paint()},
+   check(){if(pl.some(x=>x<0))return{none:true,msg:'صنّف جميع العناصر أولًا.'};marks=a.it.map((it,i)=>pl[i]===it.c);paint();const ok=marks.every(Boolean);return{ok,msg:ok?'':'العناصر الحمراء وُضعت في خانة غير مناسبة.'}},
+   solve(){pl=a.it.map(it=>it.c);marks=pl.map(()=>true);paint()},reset(){pl=a.it.map(()=>-1);selI=-1;marks=null;paint()}};
+};
+function selectRows(a,box,saved,items,mkRow){
+  const sels=items.map(it=>{const se=h('select.blank',h('option',{value:''},'اختر…'),perm(it.o.length,a.id+it.k).map(k=>h('option',{value:it.o[k]},it.o[k])));return se});
+  if(Array.isArray(saved))saved.forEach((v,i)=>{if(sels[i])sels[i].value=v});
+  mkRow(sels);
+  const clr=()=>sels.forEach(s=>s.classList.remove('ok','bad'));sels.forEach(s=>s.addEventListener('change',clr));
+  return{get:()=>sels.map(s=>s.value),set:v=>{v.forEach((x,i)=>sels[i]&&(sels[i].value=x));clr()},
+   check(){if(sels.some(s=>!s.value))return{none:true,msg:'أكمل جميع الخانات أولًا.'};let ok=true;sels.forEach((s,i)=>{const c=s.value===items[i].ans;s.classList.remove('ok','bad');s.classList.add(c?'ok':'bad');if(!c)ok=false});return{ok,msg:ok?'':'الخانات الحمراء تحتاج إلى مراجعة.'}},
+   solve(){sels.forEach((s,i)=>{s.value=items[i].ans;s.classList.remove('bad');s.classList.add('ok')})},reset(){sels.forEach(s=>{s.value='';s.classList.remove('ok','bad')})}};
+}
+TYPES.fill=(a,box,saved)=>{
+  const parts=a.x.split(/\{\{(.+?)\}\}/);const items=[];
+  parts.forEach((s,i)=>{if(i%2===1){const o=s.split('|');items.push({o,ans:o[0],k:i})}});
+  return selectRows(a,box,saved,items,sels=>{const p=h('div.fill');let j=0;parts.forEach((s,i)=>{if(i%2===0)p.append(s);else p.append(sels[j++])});box.append(p)});
+};
+TYPES.match=(a,box,saved)=>{
+  const rights=a.p.map(p=>p[1]);const items=a.p.map((p,i)=>({o:rights,ans:p[1],k:i}));
+  return selectRows(a,box,saved,items,sels=>{a.p.forEach((p,i)=>box.append(h('div.mrow',h('div.ml',p[0]),sels[i])))});
+};
+TYPES.write=(a,box,saved)=>{
+  if(a.hints)box.append(h('ul.hints',a.hints.map(x=>h('li',x))));
+  const ta=h('textarea.wr',{rows:a.rows||6,placeholder:'اكتب هنا…'});ta.value=typeof saved==='string'?saved:'';
+  const cnt=h('div.cnt');const upd=()=>cnt.textContent=words(ta.value)+' كلمة';
+  ta.addEventListener('input',()=>{upd();S.ans[a.id]=ta.value;saveS()});upd();box.append(ta,cnt);
+  return{get:()=>ta.value,set:v=>{ta.value=v;upd()},
+   check(){const t=ta.value;if(!t.trim())return{none:true,msg:'اكتب نصك أولًا.'};
+    const rs=a.k.map(k=>[k[0],evalCheck(k[1],t)]);const ok=rs.every(x=>x[1]);
+    return{ok,html:'<b>'+(ok?'أحسنت! تحققت جميع المؤشرات.':'استكمل المؤشرات الناقصة ثم أعد الفحص.')+'</b><ul class="sig">'+rs.map(x=>'<li><span class="'+(x[1]?'y">✓':'n">✗')+'</span> '+x[0]+'</li>').join('')+'</ul><span class="hint-s">هذه مؤشرات آلية على الشكل، أما جودة الأفكار واللغة فتقدّرها أنت بنفسك.</span>'}},
+   solve(){return a.model||''},reset(){ta.value='';upd()}};
+};
+TYPES.check=(a,box,saved)=>{
+  const st=Array.isArray(saved)&&saved.length===a.l.length?saved.slice():a.l.map(()=>false);
+  const cbs=a.l.map((l,i)=>{const cb=h('input',{type:'checkbox'});cb.checked=!!st[i];cb.addEventListener('change',()=>st[i]=cb.checked);return cb});
+  box.append(h('div.chk',a.l.map((l,i)=>h('label',cbs[i],h('span',l)))));
+  return{get:()=>st.slice(),set:v=>{v.forEach((x,i)=>{st[i]=x;cbs[i].checked=!!x})},
+   check(){const ok=st.every(Boolean);return{ok,msg:ok?'':'لم تؤكد بعدُ كل البنود؛ عُد إلى نصك وتحقق من البنود غير المعلَّمة.'}},
+   solve(){return'هذه البنود هي ما يراجعه المصحِّح: تحقق منها بصدق في كل نص تكتبه.'},reset(){st.fill(false);cbs.forEach(c=>c.checked=false)}};
+};
+function mkAct(a,onChange){
+  const card=h('section.act'+(S.done[a.id]?'.done':''));
+  card.append(h('div.act-h',h('span.tag','نشاط'),h('span.ty',TYPE_LABEL[a.type]),h('h3',a.t)));
+  if(a.q)card.append(h('div.act-q',{html:a.q}));
+  if(a.ctx)card.append(h('div.ctx',{html:a.ctx}));
+  const body=h('div.act-b');card.append(body);
+  const T=TYPES[a.type](a,body,S.ans[a.id]);
+  const fb=h('div.fb');
+  function show(kind,html){fb.className='fb show '+kind;fb.innerHTML='<span class="tag">تصحيح</span>'+html}
+  const bC=h('button.btn.pri',{type:'button',onclick:doCheck},a.type==='write'?'افحص مؤشرات نصّي':'تحقّق');
+  const bR=h('button.btn',{type:'button',onclick:()=>{T.reset();fb.className='fb';delete S.ans[a.id];saveS();say('أعد المحاولة بهدوء.')}},'إعادة المحاولة');
+  const bS=(a.type==='write'&&!a.model)?null:h('button.btn.ghost',{type:'button',onclick:doSolve},a.type==='write'?'أرني نموذجًا لموضوع آخر':a.type==='check'?'لماذا؟':'أرني الحل');
+  card.append(h('div.act-bar',bC,bR,bS),fb);
+  function doCheck(){
+    const r=T.check();if(r.none){show('info',r.msg);return}
+    S.ans[a.id]=T.get();
+    if(r.ok){S.done[a.id]=1;card.classList.add('done');say(pick(PRAISE))}else say(pick(RETRY));
+    saveS();
+    if(r.html)show(r.ok?'ok':'bad',r.html);
+    else show(r.ok?'ok':'bad','<b>'+(r.ok?'أحسنت! إجابة صحيحة.':'لم تكتمل الإجابة الصحيحة بعد.')+'</b> '+(r.msg||'')+(a.why?'<div class="why"><b>التفسير:</b> '+a.why+'</div>':''));
+    onChange&&onChange();
+  }
+  function doSolve(){const s=T.solve();S.ans[a.id]=T.get();saveS();
+    if(typeof s==='string')show('info',s);else show('info','<b>هذا هو الحل.</b>'+(a.why?'<div class="why"><b>التفسير:</b> '+a.why+'</div>':'')+'<div class="hint-s">الاطلاع على الحل لا يحتسب إنجازًا؛ اضغط «إعادة المحاولة» ثم حاول بنفسك.</div>')}
+  return card;
+}
+function anatomy(seg){
+  const box=h('div.anat'),tip=h('div.anat-tip','اضغط على أي جزء لمعرفة دوره.');const roles=[...new Set(seg.map(s=>s.r))];
+  const els=seg.map(s=>{const e=h('span.seg.r'+roles.indexOf(s.r),{tabindex:'0',onclick:()=>{els.forEach(x=>x.classList.remove('on'));e.classList.add('on');tip.innerHTML='<b>'+s.r+':</b> '+s.tip}},s.t+' ');return e});
+  box.append(...els);
+  return h('div',box,tip,h('div.chips',{style:'margin-top:6px'},roles.map((r,i)=>h('span.seg.r'+i,r))));
+}
+/* ---------- التقدم ---------- */
+const ST7={id:'work',n:7,t:'أنتج',ic:'✍️',d:'أكتب وضعية إدماجية كاملة بنفسي'};
+const ALL_STAGES=[...STAGES,ST7];
+const workKeys=()=>[...SECS.map(s=>String(s.id)),...EXAMS.map(e=>e.id)];
+function workDone(k){const w=S.w[k];return !!(w&&words(w.intro)>=8&&(w.body||[]).some(p=>words(p)>=15)&&words(w.concl)>=8)}
+function stageProg(st){if(st.id==='work'){const ks=SECS.map(s=>String(s.id));return[ks.filter(workDone).length,ks.length]}return[st.acts.filter(a=>S.done[a.id]).length,st.acts.length]}
+function secProg(sec){return[sec.acts.filter(a=>S.done[a.id]).length+(workDone(String(sec.id))?1:0),sec.acts.length+1]}
+function totalProg(){let d=0,t=0;ALL_STAGES.forEach(s=>{const p=stageProg(s);d+=p[0];t+=p[1]});SECS.forEach(s=>{const p=secProg(s);d+=p[0]-(workDone(String(s.id))?1:0);t+=p[1]-1});return[d,t]}
+const pct=(d,t)=>t?Math.round(d/t*100):0;
+function updateTop(){const[d,t]=totalProg(),p=pct(d,t);document.getElementById('topbar').style.width=p+'%';document.getElementById('toppct').textContent=p+'%'}
+function updateSide(cur){
+  side.innerHTML='';
+  const nav=h('nav.nav');
+  side.append(h('div.brand',{onclick:()=>go('home')},h('div',{html:MASCOT,style:'width:46px'}),h('div',h('b','ورشة الكتابة الذكية'),h('small','الرابعة متوسط · اللغة العربية'))),nav);
+  const A=(href,cls,n,txt,pc)=>h('a'+(cls?'.'+cls:''),{href:'#'+href,onclick:()=>document.body.classList.remove('nav')},h('span.n',n),h('span',txt),pc!=null?h('span.pc',pc+'%'):null);
+  nav.append(A('home',cur==='home'?'on':'','⌂','الرئيسية'));
+  nav.append(h('h4','مسار التعلّم'));
+  ALL_STAGES.forEach(st=>{const[d,t]=stageProg(st),p=pct(d,t);const href=st.id==='work'?'work':'s/'+st.id;nav.append(A(href,(cur===st.id?'on ':'')+(p===100?'fin':''),p===100?'✓':st.n,st.t,p))});
+  nav.append(h('h4','أدوات ومقاطع'));
+  nav.append(A('m',cur==='m'?'on':'','٨','المقاطع الثمانية'));
+  nav.append(A('bank',cur==='bank'?'on':'','☰','بنك العبارات والروابط'));
+  nav.append(A('work/'+(S.lastKey||'1')+'/eval',cur==='eval'?'on':'','★','التقويم الذاتي'));
+}
+/* ---------- التوجيه ---------- */
+function go(r){location.hash='#'+r}
+function render(){
+  const hs=location.hash.replace('#','')||'home';const p=hs.split('/');
+  main.innerHTML='';curBubble=null;let cur='home';
+  try{
+  if(p[0]==='s'&&STAGES.find(s=>s.id===p[1])){cur=p[1];viewStage(p[1])}
+  else if(p[0]==='m'){cur='m';p[1]?viewSection(+p[1],p[2]||'card'):viewHub()}
+  else if(p[0]==='bank'){cur='bank';viewBank()}
+  else if(p[0]==='work'){cur=p[2]==='eval'?'eval':'work';viewWork(p[1],p[2])}
+  else viewHome();
+  }catch(e){main.append(h('div.card','حدث خطأ غير متوقع: '+e.message))}
+  S.last=hs;saveS();updateSide(cur);updateTop();document.body.classList.remove('nav');
+  if(p[2]!=='eval')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('nav'));
+/* ---------- الشاشة الرئيسية ---------- */
+function viewHome(){
+  const[d,t]=totalProg();
+  main.append(h('section.hero',h('div',{html:MASCOT}),h('div',h('h1','ورشة الكتابة الذكية'),h('p.sub','أتعلّم كيف أبني وضعية إدماجية ناجحة'),h('p.quote','«كل نص جميل يبدأ بفكرة، وكل فكرة تحتاج إلى تنظيم»'),h('p.meta','اللغة العربية · السنة الرابعة متوسط · التحضير لشهادة التعليم المتوسط'),
+    h('div',{style:'margin-top:10px'},h('button.btn.pri.big',{onclick:()=>go(S.last&&S.last!=='home'&&S.last.charAt(0)!=='h'?S.last:'s/understand')},S.last&&S.last!=='home'?'تابع من حيث توقفت':'ابدأ الرحلة'),h('button.btn.big',{onclick:()=>go('m')},'تدرّب حسب المقطع')))));
+  main.append(mascot('أنا «الكاتب الصغير»، سأرافقك من الفكرة إلى النص الكامل. أنجزتَ '+pct(d,t)+'% من الرحلة.'));
+  main.append(h('h2','خريطة التعلّم'));
+  const map=h('div.map');
+  ALL_STAGES.forEach(st=>{const[dd,tt]=stageProg(st),p=pct(dd,tt);map.append(h('a.node'+(p===100?'.fin':''),{href:'#'+(st.id==='work'?'work':'s/'+st.id)},h('span.num',p===100?'✓':st.n),h('h3',st.ic+' '+st.t),h('p',st.d),h('div.bar',h('i',{style:'width:'+p+'%'})),h('div.st',p===0?'لم تبدأ بعد':p===100?'أنجزتَ هذه المرحلة':dd+' من '+tt+' (' + p+'%)')))});
+  main.append(map);
+  main.append(h('h2','المقاطع الثمانية'),h('p.hint-s','تدريبات خاصة بنمط الإنتاج الكتابي في كل مقطع، مع وضعية إدماجية نهائية.'),secGrid());
+  main.append(h('div.card',h('h3','وضعيات شاملة تحاكي اختبار الشهادة'),h('p','بعد أن تتدرب على المقاطع، جرّب وضعية شاملة تجمع عدة أنماط، دون عدّ تنازلي ودون منافسة.'),h('div',EXAMS.map(e=>h('a.btn.acc',{href:'#work/'+e.id,style:'text-decoration:none;display:inline-block'},e.t)))));
+  main.append(h('div.card',h('button.btn.ghost',{onclick:()=>confirmBox('سيُمسح كل تقدمك وجميع نصوصك المحفوظة في هذا الجهاز. هل تريد المتابعة؟',()=>{S={};loadS();try{localStorage.removeItem(KEY)}catch(e){}toast('تمت إعادة كل شيء من البداية');render()})},'↺ إعادة التطبيق من البداية'),h('span.hint-s',' يُحفظ تقدمك تلقائيًا في متصفحك على هذا الجهاز.')));
+}
+function secGrid(){return h('div.secgrid',SECS.map(s=>{const[d,t]=secProg(s);return h('a.node',{href:'#m/'+s.id},h('h3',s.ic+' '+s.id+'. '+s.t),h('p',s.pat),h('div.bar',h('i',{style:'width:'+pct(d,t)+'%'})),h('div.st',s.term+' · '+d+'/'+t))}))}
+/* ---------- مرحلة ---------- */
+function viewStage(id){
+  const i=STAGES.findIndex(s=>s.id===id),st=STAGES[i];
+  main.append(h('div.crumb',h('a',{href:'#home'},'الرئيسية'),' › المرحلة '+st.n),h('h1',st.ic+' '+st.n+'. '+st.t),mascot(st.tip));
+  const lr=h('div.learn',h('span.tag','شرح'),h('div',{html:st.learn}));
+  if(st.anat)lr.append(anatomy(st.anat));
+  main.append(lr);
+  const hd=h('h2','الأنشطة'),pb=h('div.bar',h('i'));main.append(hd,pb);
+  const upd=()=>{const[d,t]=stageProg(st);pb.firstChild.style.width=pct(d,t)+'%';hd.textContent='الأنشطة ('+d+'/'+t+')';updateSide(id);updateTop()};
+  st.acts.forEach(a=>main.append(mkAct(a,upd)));upd();
+  const nx=ALL_STAGES[i+1],pv=STAGES[i-1];
+  main.append(h('div.card',pv?h('a.btn',{href:'#s/'+pv.id,style:'text-decoration:none'},'→ '+pv.t):null,nx?h('a.btn.pri',{href:'#'+(nx.id==='work'?'work':'s/'+nx.id),style:'text-decoration:none'},'المرحلة التالية: '+nx.t+' ←'):null));
+}
+/* ---------- المقاطع ---------- */
+function viewHub(){main.append(h('div.crumb',h('a',{href:'#home'},'الرئيسية'),' › المقاطع'),h('h1','المقاطع الثمانية'),mascot('اختر المقطع الذي تريد التدرب عليه؛ لكل مقطع نمط كتابي خاص به.'),secGrid(),h('div.card',h('h3','وضعيات شاملة'),h('div',EXAMS.map(e=>h('a.btn.acc',{href:'#work/'+e.id,style:'text-decoration:none;display:inline-block'},e.t)))))}
+function viewSection(id,tab){
+  const s=SECS.find(x=>x.id===id);if(!s){viewHub();return}
+  main.append(h('div.crumb',h('a',{href:'#home'},'الرئيسية'),' › ',h('a',{href:'#m'},'المقاطع'),' › '+s.id),h('h1',s.ic+' المقطع '+s.id+': '+s.t),h('div',h('span.badge',s.term),h('span.badge','الإنتاج الكتابي: '+s.pat)),mascot('نمط هذا المقطع: '+s.pat+'.'));
+  const tabs=[['card','التعريف والنمط'],['ex','نموذج تطبيقي'],['train','تدريبات'],['sit','وضعية إدماجية']];
+  main.append(h('div.tabs',tabs.map(t=>h('a'+(tab===t[0]?'.on':''),{href:'#m/'+id+'/'+t[0]},t[1]))));
+  if(tab==='card'){
+    main.append(h('div.learn',h('span.tag','شرح'),h('h3','بطاقة التعريف'),h('p',h('b','الموضوعات: '),s.topics),h('p',h('b','المطلوب في التوزيع السنوي: '),s.task+'.'),h('p',s.desc),h('p',h('b','خصائص النمط:')),h('ul',s.feat.map(f=>h('li',f))),h('p',h('b','الأنماط المساعدة / المتداخلة: '),s.help.map(x=>h('span.badge',x))),h('p',h('b','عبارات مناسبة (اختر منها ما يلائم موضوعك):')),h('div.chips',s.phr.map(x=>h('span.badge',x))),h('p.warn','هذه العبارات أدوات لا قوالب جاهزة؛ استعملها بقدر ما يخدم نصك.')));
+    main.append(h('a.btn.pri',{href:'#m/'+id+'/ex',style:'text-decoration:none'},'شاهد النموذج التطبيقي ←'));
+  }else if(tab==='ex'){
+    const E=s.ex,notes=h('ol');E.notes.forEach(n=>notes.append(h('li',n)));
+    main.append(h('div.learn',h('span.tag','شرح'),h('h3','نموذج تطبيقي قصير'),h('p.hint-s','اقرأ النموذج للتعلّم من بنائه، ثم اكتب نصك بأفكارك أنت.'),
+      h('div.part',h('h3','① المقدمة'),h('div.ctx',E.intro)),
+      h('div.part.p2',h('h3','② العرض'),E.body.map(b=>h('div.ctx',b))),
+      h('div.part.p3',h('h3','③ الخاتمة'),h('div.ctx',E.concl)),
+      h('h3','لاحظ'),notes));
+    main.append(h('a.btn.pri',{href:'#m/'+id+'/train',style:'text-decoration:none'},'انتقل إلى التدريبات ←'));
+  }else if(tab==='train'){
+    const hd=h('h2','التدريبات'),pb=h('div.bar',h('i'));main.append(h('p','تدريبات متدرجة على بناء <b>المقدمة والعرض والخاتمة</b> بحسب نمط هذا المقطع.'.replace(/<[^>]+>/g,'')),hd,pb);
+    const upd=()=>{const d=s.acts.filter(a=>S.done[a.id]).length;pb.firstChild.style.width=pct(d,s.acts.length)+'%';hd.textContent='التدريبات ('+d+'/'+s.acts.length+')';updateTop();updateSide('m')};
+    s.acts.forEach(a=>main.append(mkAct(a,upd)));upd();
+    main.append(h('a.btn.pri',{href:'#m/'+id+'/sit',style:'text-decoration:none'},'الوضعية الإدماجية ←'));
+  }else{
+    const k=String(id);
+    main.append(h('div.card',h('h3','الوضعية الإدماجية'),h('div.ctx',h('b','السند: '),s.sit.sup),h('div.ctx',h('b','التعليمة: '),s.sit.ins),h('p',h('b','النمط: '),s.pat),h('p',h('b','خطوات مقترحة للتخطيط:')),h('ul',s.sit.plan.map(x=>h('li',x))),
+      h('p',workDone(k)?'✓ كتبتَ الأجزاء الثلاثة لهذه الوضعية. يمكنك تحسينها وإجراء التقويم الذاتي.':'لم تكتب هذه الوضعية بعد.'),
+      h('a.btn.pri.big',{href:'#work/'+k,style:'text-decoration:none;display:inline-block'},'ابدأ الكتابة في الورشة ✍️')));
+  }
+}
+/* ---------- بنك العبارات ---------- */
+function viewBank(){
+  main.append(h('div.crumb',h('a',{href:'#home'},'الرئيسية'),' › بنك العبارات'),h('h1','☰ بنك العبارات والروابط اللغوية'),mascot('اضغط على أي عبارة لترى مثالًا يوضح استعمالها في السياق.'));
+  const wrap=h('div'),tabs=h('div.chips'),list=h('div'),q=h('input',{type:'search',placeholder:'ابحث عن عبارة…',class:'wr',style:'width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin:8px 0'});
+  let ci=0,filter='';
+  function paint(){
+    tabs.innerHTML='';BANK.forEach((b,i)=>tabs.append(h('button.bk'+(i===ci&&!filter?'.on':''),{type:'button',onclick:()=>{ci=i;q.value='';filter='';paint()}},b.c)));
+    list.innerHTML='';
+    const cats=filter?BANK:[BANK[ci]];
+    cats.forEach(b=>{const its=b.items.filter(it=>!filter||it[0].includes(filter)||it[1].includes(filter));if(!its.length)return;
+      const ex=h('div');list.append(h('div.card',h('h3',b.c),h('p.warn',b.w),h('div',its.map(it=>h('button.bk',{type:'button',onclick:e=>{ex.innerHTML='';ex.append(h('div.bk-ex',h('b',it[0]+' ← '),'مثال: ',it[1]))}},it[0]))),ex))});
+    if(!list.childNodes.length)list.append(h('p','لا توجد نتائج.'));
+  }
+  q.addEventListener('input',()=>{filter=q.value.trim();paint()});
+  wrap.append(q,tabs,list);main.append(wrap,h('p.warn','تذكّر: الروابط تخدم المعنى؛ لا تحشدها دون حاجة، ولا تستعمل العبارة نفسها في كل موضوع.'));paint();
+}
+/* ---------- الورشة ---------- */
+function getMeta(k){
+  const s=SECS.find(x=>String(x.id)===k);
+  if(s)return{key:k,title:'المقطع '+s.id+': '+s.t,pat:s.pat,sup:s.sit.sup,ins:s.sit.ins,plan:s.sit.plan,hi:s.sit.hi,hb:s.sit.hb,hc:s.sit.hc,sig:s.sig,sec:s};
+  const e=EXAMS.find(x=>x.id===k)||EXAMS[0];return{key:e.id,title:e.t,pat:e.pat,sup:e.sup,ins:e.ins,plan:e.plan,hi:e.hi,hb:e.hb,hc:e.hc,sig:e.sig};
+}
+function compile(W){return{intro:(W.intro||'').trim(),body:(W.body||[]).map(x=>x.trim()).filter(Boolean),concl:(W.concl||'').trim()}}
+function fullText(W){const c=compile(W);return[c.intro,...c.body,c.concl].filter(Boolean).join('\n')}
+function reviewPart(kind,txt,meta){
+  const w=words(txt),r=[[w>=8,'كتبتُ ما لا يقل عن 8 كلمات']];
+  if(kind==='intro'){r.push([sentences(txt)>=2,'كتبتُ جملتين على الأقل (تمهيد ثم انتقال)']);if(meta.key!=='8')r.push([/[؟?]/.test(txt),'طرحتُ سؤالًا أو إشكالية']);r.push([w<=90,'مقدمتي موجزة (أقل من 90 كلمة)']);r.push([null,'تحقق بنفسك: هل تمهّد للموضوع دون الدخول في التفاصيل؟'])}
+  else if(kind==='body'){r.push([w>=20,'الفقرة تتضمن شرحًا كافيًا (20 كلمة فأكثر)']);r.push([connFound(txt)>=1,'وظّفتُ رابطًا لغويًا على الأقل']);r.push([null,'تحقق بنفسك: هل في الفقرة فكرة واحدة مدعومة بمثال أو شرح؟'])}
+  else{r.push([occ(txt,['خلاصة القول','في الختام','ختاما','نستنتج','مجمل القول','وهكذا','اخيرا','يتضح','إذن','لذلك']) >=1,'تبدأ أو تتضمن عبارة ختامية']);r.push([w<=80,'خاتمتي موجزة (أقل من 80 كلمة)']);r.push([null,'تحقق بنفسك: لا أكرر العرض حرفيًا ولا أفتح فكرة جديدة.'])}
+  return r;
+}
+function viewWork(key,sub){
+  const keys=workKeys();key=keys.includes(key)?key:(keys.includes(S.lastKey)?S.lastKey:'1');S.lastKey=key;
+  const meta=getMeta(key);const W=S.w[key]=S.w[key]||{intro:'',body:[''],concl:'',eval:{}};if(!W.body||!W.body.length)W.body=[''];W.eval=W.eval||{};
+  main.append(h('div.crumb',h('a',{href:'#home'},'الرئيسية'),' › المرحلة 7'),h('h1','✍️ 7. أنتج: ورشة الوضعية الإدماجية'),mascot('اختر موضوعًا، خطّط، ثم اكتب نصك على ثلاثة أجزاء. أنا بجانبك!'));
+  const sel=h('select',{style:'border:2px solid var(--pri);border-radius:10px;padding:4px 10px;max-width:100%'},
+    h('optgroup',{label:'المقاطع الثمانية'},SECS.map(s=>h('option',{value:String(s.id)},s.id+'. '+s.t+' — '+s.pat))),
+    h('optgroup',{label:'وضعيات شاملة (محاكاة الشهادة)'},EXAMS.map(e=>h('option',{value:e.id},e.t))));
+  sel.value=key;sel.addEventListener('change',()=>go('work/'+sel.value));
+  main.append(h('div.card',h('label','اختر الموضوع الذي تريد التدرب عليه: '),sel));
+  main.append(h('div.card',h('h3',meta.title),h('p',h('span.badge','النمط: '+meta.pat)),h('div.ctx',h('b','السند: '),meta.sup),h('div.ctx',h('b','التعليمة: '),meta.ins),h('details',h('summary','💡 مساعدة على التخطيط'),h('ul',meta.plan.map(x=>h('li',x))))));
+  const pills=h('div.prog3'),total=h('span.hint-s'),pbar=h('div.bar',h('i'));
+  const live=h('div.live'),rvI=h('div.rv'),rvC=h('div.rv'),bodyBox=h('div');
+  main.append(h('div.card',h('b','اكتمال الأجزاء: '),pills,pbar,total));
+  const W3=(cls,title,guide,ta,rvEl,kind)=>h('div.part'+cls,h('h3',title),h('div.guide','💡 '+guide),ta,h('div.cnt'),h('button.btn.sm',{type:'button',onclick:()=>showRv(kind,ta.value,rvEl)},'🔍 مراجعة هذا الجزء'),rvEl);
+  function showRv(kind,txt,el){el.innerHTML='';if(!txt.trim()){el.append(h('div.fb.show.info','اكتب شيئًا أولًا.'));return}
+    const rs=reviewPart(kind,txt,meta);el.append(h('div.fb.show.info',h('b','مؤشرات المراجعة'),h('ul.sig',rs.map(x=>h('li',h('span.'+(x[0]===null?'q':x[0]?'y':'n'),x[0]===null?'؟':x[0]?'✓':'✗'),' '+x[1])))))}
+  const taI=h('textarea.wr',{rows:5,placeholder:'اكتب المقدمة هنا…'});taI.value=W.intro||'';
+  const taC=h('textarea.wr',{rows:4,placeholder:'اكتب الخاتمة هنا…'});taC.value=W.concl||'';
+  const pI=W3('','① المقدمة',meta.hi,taI,rvI,'intro'),pC=W3('.p3','③ الخاتمة',meta.hc,taC,rvC,'concl');
+  const pB=h('div.part.p2',h('h3','② العرض'),h('div.guide','💡 '+meta.hb),bodyBox,h('button.btn.sm',{type:'button',onclick:()=>{W.body.push('');renderBody();refresh();save()}},'＋ أضف فقرة'));
+  function save(){S.w[key]=W;saveS()}
+  function renderBody(){
+    bodyBox.innerHTML='';
+    W.body.forEach((txt,i)=>{
+      const ta=h('textarea.wr',{rows:4,placeholder:'الفقرة '+(i+1)+': فكرة + شرح + مثال/رابط…'});ta.value=txt;
+      const cnt=h('div.cnt'),rv=h('div.rv');
+      ta.addEventListener('input',()=>{W.body[i]=ta.value;cnt.textContent=words(ta.value)+' كلمة';refresh();save()});cnt.textContent=words(txt)+' كلمة';
+      const mv=d=>{const j=i+d;if(j<0||j>=W.body.length)return;[W.body[i],W.body[j]]=[W.body[j],W.body[i]];renderBody();refresh();save()};
+      const del=()=>{if(W.body.length===1){W.body[0]='';renderBody();refresh();save();return}confirmBox('حذف هذه الفقرة؟',()=>{W.body.splice(i,1);renderBody();refresh();save()})};
+      bodyBox.append(h('div',h('div.par',ta,h('div.ctl',h('button.mb',{type:'button',title:'أعلى',onclick:()=>mv(-1)},'▲'),h('button.mb',{type:'button',title:'أسفل',onclick:()=>mv(1)},'▼'),h('button.mb',{type:'button',title:'حذف',onclick:del},'✖'))),cnt,h('button.btn.sm',{type:'button',onclick:()=>showRv('body',ta.value,rv)},'🔍 مراجعة الفقرة '+(i+1)),rv));
+    });
+  }
+  taI.addEventListener('input',()=>{W.intro=taI.value;refresh();save()});taC.addEventListener('input',()=>{W.concl=taC.value;refresh();save()});
+  [taI,taC].forEach(t=>{});
+  main.append(h('div.work2',pI,pB,pC));
+  function counts(){pI.querySelector('.cnt').textContent=words(taI.value)+' كلمة';pC.querySelector('.cnt').textContent=words(taC.value)+' كلمة'}
+  function refresh(){
+    counts();const ok=[words(W.intro)>=8,W.body.some(p=>words(p)>=15),words(W.concl)>=8];
+    pills.innerHTML='';[['المقدمة',ok[0]],['العرض',ok[1]],['الخاتمة',ok[2]]].forEach(x=>pills.append(h('span.pill'+(x[1]?'.ok':''),(x[1]?'✓ ':'○ ')+x[0])));
+    pbar.firstChild.style.width=Math.round(ok.filter(Boolean).length/3*100)+'%';
+    const ft=fullText(W);total.textContent='المجموع: '+words(ft)+' كلمة · '+W.body.filter(p=>p.trim()).length+' فقرة في العرض'+(ok.every(Boolean)?' — الأجزاء الثلاثة مكتوبة 🎉':'');
+    live.textContent=ft||'سيظهر نصك كاملًا هنا أثناء الكتابة…';
+    updateTop();updateSide(sub==='eval'?'eval':'work');
+  }
+  renderBody();
+  main.append(h('h3','📄 نصي كاملًا'),live);
+  const printNow=()=>{const c=compile(W),P=document.getElementById('print');P.innerHTML='';P.append(h('h1',meta.title),h('div.sm','الاسم: '+(S.name||'……………………')+'   ·   النمط: '+meta.pat),h('div.sm',{style:'margin:6pt 0'},'التعليمة: '+meta.ins),...[c.intro,...c.body,c.concl].filter(Boolean).map(t=>h('p',t)));setTimeout(()=>window.print(),50)};
+  const preview=()=>{const c=compile(W);modal(h('div.pv',h('h2',meta.title),h('p.hint-s','النمط: '+meta.pat),[c.intro,...c.body,c.concl].filter(Boolean).map(t=>h('p',t)),!fullText(W)?h('p','لم تكتب شيئًا بعد.'):null),[{t:'🖨 طباعة',pri:1,f:printNow}])};
+  const dl=()=>{const t=meta.title+'\n'+(S.name?'الاسم: '+S.name+'\n':'')+'\n'+fullText(W).split('\n').join('\n\n');try{const b=new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=h('a',{href:u,download:'نصي-'+key+'.txt'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),500)}catch(e){toast('تعذّر التنزيل في هذا المتصفح')}};
+  const nameIn=h('input',{type:'text',placeholder:'اسمك (اختياري، للمعاينة والطباعة)',value:S.name||'',style:'border:2px solid var(--line);border-radius:10px;padding:2px 10px;margin:3px'});nameIn.addEventListener('input',()=>{S.name=nameIn.value;saveS()});
+  main.append(h('div.card',nameIn,h('div',
+    h('button.btn.pri',{type:'button',onclick:()=>{save();toast('تم حفظ نصك في هذا الجهاز ✓')}},'💾 حفظ'),
+    h('button.btn',{type:'button',onclick:preview},'👁 معاينة'),h('button.btn',{type:'button',onclick:printNow},'🖨 طباعة'),h('button.btn',{type:'button',onclick:dl},'⬇ تنزيل نصي'),
+    h('button.btn',{type:'button',onclick:()=>{evBox.hidden=false;renderEval();evBox.scrollIntoView({behavior:'smooth'})}},'★ التقويم الذاتي'),
+    h('button.btn.ghost',{type:'button',onclick:()=>confirmBox('سيُمسح نصك لهذا الموضوع. هل أنت متأكد؟',()=>{S.w[key]={intro:'',body:[''],concl:'',eval:{}};saveS();render()})},'↺ مسح هذا النص'))));
+  const evBox=h('div.card',{id:'evbox'});evBox.hidden=sub!=='eval';main.append(evBox);
+  function renderEval(){
+    evBox.innerHTML='';const txt=fullText(W);
+    evBox.append(h('h2','★ التقويم الذاتي'),h('p','أجب بصدق عن كل معيار. ستجد أحيانًا مؤشرات آلية تساعدك، لكن الحكم النهائي لك.'));
+    const sigs=meta.sig.map(k=>[SIG[k][0],SIG[k][1](txt)]);
+    evBox.append(h('div.evr',h('b','مؤشرات النمط («'+meta.pat+'»):'),h('ul.sig',sigs.map(x=>h('li',h('span.'+(x[1]?'y':'n'),x[1]?'✓':'✗'),' '+x[0])))));
+    const punc=(txt.match(/[.،؟!:]/g)||[]).length,cf=connFound(txt);
+    const autos={c6:'رصدنا '+cf+' رابطًا مختلفًا في نصك.',c8:'رصدنا '+punc+' علامة وقف (. ، ؟ ! :) في نصك.',c9:'عدد الفقرات: '+((fullText(W).split('\n').filter(Boolean)).length)+'.'};
+    const grid=h('div.ev'),sum=h('div.card');
+    function sumPaint(){const sc=CRIT.reduce((a,c)=>a+(W.eval[c.k]||0),0),ans=CRIT.filter(c=>W.eval[c.k]!=null).length;sum.innerHTML='';
+      sum.append(h('h3','الحصيلة: '+sc+' / 18'),h('p',ans<9?'أجب عن المعايير كلها لتظهر النصيحة.':sc>=15?'عمل متميز! نصك منظّم ومستوفٍ للمعايير. راجع اللغة مرة أخيرة.':sc>=10?'عمل جيد. حسّن المعايير التي لم تحققها كليًا:':'بداية طيبة. ركّز على المعايير الآتية ثم أعد كتابة نصك:'));
+      if(ans>=9&&sc<15){const low=CRIT.filter(c=>(W.eval[c.k]||0)<2);sum.append(h('ul',low.map(c=>h('li',c.t+' ← ',h('a',{href:'#'+(c.go==='bank'?'bank':'s/'+c.go)},'راجع المرحلة المناسبة')))))}}
+    CRIT.forEach(c=>{const lv=h('div.lv');[['لم أحقق بعد',0],['حققت جزئيًا',1],['حققت',2]].forEach(x=>{const inp=h('input',{type:'radio',name:'ev'+c.k,value:x[1]});const lb=h('label'+(W.eval[c.k]===x[1]?'.on':''),inp,x[0]);inp.addEventListener('change',()=>{W.eval[c.k]=x[1];lv.querySelectorAll('label').forEach(l=>l.classList.remove('on'));lb.classList.add('on');save();sumPaint()});lv.append(lb)});
+      grid.append(h('div.evr',h('b',c.t),h('div',c.q),autos[c.k]?h('div.auto','مؤشر آلي: '+autos[c.k]):null,lv))});
+    evBox.append(grid,sum);sumPaint();
+  }
+  refresh();if(sub==='eval'){renderEval();setTimeout(()=>evBox.scrollIntoView(),50)}
+}
+render();
+</script>
+</body>
+</html>
